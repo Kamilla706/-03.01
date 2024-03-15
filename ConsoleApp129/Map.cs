@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ConsoleApp129
 {
@@ -64,10 +60,8 @@ namespace ConsoleApp129
                     for (int j = 0; j < map.GetLength(1); j++)
                     {
                         if (map[i, j] is Enemy)
-                        {
-                            
+                        {                            
                             int direction = rand.Next(4);
-
                             int newX = i, newY = j;
                             switch (direction)
                             {
@@ -85,7 +79,6 @@ namespace ConsoleApp129
                                     break;
                             }
 
-                            
                             if (newMap[newX, newY] is Field)
                             {
                                 newMap[newX, newY] = map[i, j];
@@ -99,21 +92,17 @@ namespace ConsoleApp129
         }
         
         public void MovePersons(ConsoleKey key)
-        {
-            
+        {            
             MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];
-
             
             Array.Copy(map, newMap, map.Length);
-
             
             for (int i = 0; i < map.GetLength(0); i++)
             {
                 for (int j = 0; j < map.GetLength(1); j++)
                 {
                     if (map[i, j] is Hero)
-                    {
-                        
+                    {                        
                         int newX = i, newY = j;
                         switch (key)
                         {
@@ -129,9 +118,11 @@ namespace ConsoleApp129
                             case ConsoleKey.RightArrow:
                                 newY = (j + 1) % map.GetLength(1);
                                 break;
+                            case ConsoleKey.Escape:
+                                Environment.Exit(0);
+                                break;
                         }
 
-                        
                         if (newMap[newX, newY] is Field)
                         {
                             newMap[newX, newY] = map[i, j];
@@ -140,7 +131,6 @@ namespace ConsoleApp129
                     }
                 }
             }
-
             
             Array.Copy(newMap, map, map.Length);
         }
