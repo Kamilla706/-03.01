@@ -10,13 +10,12 @@ namespace ConsoleApp129
             ConsoleKey key;
             map.Map_generation();
 
-            while (true)
+            while ((key = Console.ReadKey().Key) != ConsoleKey.Escape)
             {
                 Console.Clear();
-                map.Drawing_the_map();
                 map.MovePersons();
-                key = Console.ReadKey().Key;
                 map.MovePersons(key);
+                map.Drawing_the_map();
             }
         }
     }

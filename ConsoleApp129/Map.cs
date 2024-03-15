@@ -118,9 +118,6 @@ namespace ConsoleApp129
                             case ConsoleKey.RightArrow:
                                 newY = (j + 1) % map.GetLength(1);
                                 break;
-                            case ConsoleKey.Escape:
-                                Environment.Exit(0);
-                                break;
                         }
 
                         if (newMap[newX, newY] is Field)
