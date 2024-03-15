@@ -36,7 +36,6 @@ namespace ConsoleApp129
                     {
                         map[i, j] = new Hero(i, j);
                     }
-
                 }
             }
         }
@@ -56,7 +55,6 @@ namespace ConsoleApp129
         
         public void MovePersons()
         {
-                
                 MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];
    
                 Array.Copy(map, newMap, map.Length);
