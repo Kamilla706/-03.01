@@ -6,6 +6,7 @@ namespace ConsoleApp129
     {
         Random rand = new Random();
         MapObject[,] map = new MapObject[25, 25];
+        Player asuka = new Player();
 
         public void Map_generation()
         {
@@ -117,7 +118,11 @@ namespace ConsoleApp129
                                 break;
                         }
 
-                        if (newMap[newX, newY] is Field)
+                        if (newMap[newX, newY] is Enemy)
+                        {
+                            asuka.PlayerMenu();
+                        }
+                        else if (newMap[newX, newY] is Field)
                         {
                             newMap[newX, newY] = map[i, j];
                             newMap[i, j] = new Field();

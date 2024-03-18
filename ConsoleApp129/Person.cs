@@ -1,15 +1,69 @@
 ﻿using System;
+using System.IO;
 
 namespace ConsoleApp129
 {
     internal class Player
     {
         int HP = 5;
-        int Money = 100;
+        int Enemy_HP = 5;
         int Attack = 3;
+        int Enemy_attack = 4;
 
-
-        public void Die()
+        public void PlayerMenu()
+        {
+            int CheckMenu = 1;
+            while (true)
+            {
+                Console.Clear();
+                Console.SetCursorPosition(0, 0);
+                Console.Write($"Здоровье игрока: {HP}");
+                ConsoleKey key3;
+                MenuRender(CheckMenu);
+                switch (key3 = Console.ReadKey().Key)
+                {
+                    case ConsoleKey.LeftArrow:
+                        CheckMenu -= 1;
+                        break;
+                    case ConsoleKey.RightArrow:
+                        CheckMenu += 1;
+                        break;
+                    case ConsoleKey.Enter:
+                        switch (CheckMenu)
+                        {
+                            case 3:
+                                Console.Clear();
+                                return;                                                                
+                        }
+                        break;
+                }
+            }           
+        }
+        void MenuRender(int CheckMenu)
+        {
+            string filePath = "Attack.txt";
+            switch (CheckMenu)
+            {
+                case 1:
+                    filePath = "Attack.txt";
+                    break;
+                case 2:
+                    filePath = "Peac.txt";
+                    break;
+                case 3:
+                    filePath = "Away.txt";
+                    break;
+            }
+            using (StreamReader reader = new StreamReader(filePath))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    Console.WriteLine(line);
+                }
+            }
+        }
+        void Die()
         {
             Console.Clear();
             Console.WriteLine("You died, press any button.");
