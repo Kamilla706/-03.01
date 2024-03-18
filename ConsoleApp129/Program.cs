@@ -6,17 +6,9 @@ namespace ConsoleApp129
     {
         static void Main(string[] args)
         {
-            Map map = new Map();
-            ConsoleKey key;
-            map.Map_generation();
+            MainMenu Game = new MainMenu();
 
-            while ((key = Console.ReadKey().Key) != ConsoleKey.Escape)
-            {
-                Console.Clear();
-                map.MovePersons();
-                map.MovePersons(key);
-                map.Drawing_the_map();
-            }
+            Game.StartMenu();
         }
     }
 }
