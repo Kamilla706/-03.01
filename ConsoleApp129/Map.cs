@@ -6,7 +6,6 @@ namespace ConsoleApp129
     {
         Random rand = new Random();
         MapObject[,] map = new MapObject[25, 25];
-        Player player = new Player();
 
         public void Map_generation()
         {
@@ -48,8 +47,6 @@ namespace ConsoleApp129
                 }
                 Console.WriteLine();
             }
-            Console.Write("Здоровье игрока: ");
-            Console.Write(player.HP);
         }
         
         public void MovePersons()
@@ -120,27 +117,14 @@ namespace ConsoleApp129
                                 break;
                         }
 
-                        if (newMap[newX, newY] is Enemy)
-                        {
-                            player.HP -= 1;
-                            if (player.HP <= 0)
-                            {
-                                player.Die();
-                            }
-                        }
-                        else if (newMap[newX, newY] is Wall)
-                        {
-                            player.Menu();
-                        }
-                        else if (newMap[newX, newY] is Field)
+                        if (newMap[newX, newY] is Field)
                         {
                             newMap[newX, newY] = map[i, j];
                             newMap[i, j] = new Field();
                         }
                     }
                 }
-            }
-            
+            }            
             Array.Copy(newMap, map, map.Length);
         }
     }
