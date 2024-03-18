@@ -128,6 +128,10 @@ namespace ConsoleApp129
                                 player.Die();
                             }
                         }
+                        else if (newMap[newX, newY] is Wall)
+                        {
+                            player.Menu();
+                        }
                         else if (newMap[newX, newY] is Field)
                         {
                             newMap[newX, newY] = map[i, j];

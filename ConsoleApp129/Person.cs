@@ -5,6 +5,14 @@ namespace ConsoleApp129
     internal class Player
     {
         public int HP = 5;
+        int Money = 100;
+
+        public void Menu()
+        {
+            Console.Write("Монеты: ");
+            Console.WriteLine(Money);
+            Console.WriteLine("1. Купить ХП(5) \n2. Купить бессмертие(120)");
+        }
         public void Die()
         {
             Console.Clear();
