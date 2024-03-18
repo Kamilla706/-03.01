@@ -6,6 +6,7 @@ namespace ConsoleApp129
     {
         Random rand = new Random();
         MapObject[,] map = new MapObject[25, 25];
+        Player player = new Player();
 
         public void Map_generation()
         {
@@ -47,12 +48,13 @@ namespace ConsoleApp129
                 }
                 Console.WriteLine();
             }
+            Console.Write("Здоровье игрока: ");
+            Console.Write(player.HP);
         }
         
         public void MovePersons()
         {
-                MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];
-   
+                MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];   
                 Array.Copy(map, newMap, map.Length);
 
                 for (int i = 0; i < map.GetLength(0); i++)
@@ -86,15 +88,13 @@ namespace ConsoleApp129
                             }
                         }
                     }
-                }
-                
+                }                
                 Array.Copy(newMap, map, map.Length);
         }
         
         public void MovePersons(ConsoleKey key)
         {            
-            MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];
-            
+            MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];            
             Array.Copy(map, newMap, map.Length);
             
             for (int i = 0; i < map.GetLength(0); i++)
@@ -102,7 +102,7 @@ namespace ConsoleApp129
                 for (int j = 0; j < map.GetLength(1); j++)
                 {
                     if (map[i, j] is Hero)
-                    {                        
+                    {
                         int newX = i, newY = j;
                         switch (key)
                         {
@@ -120,7 +120,15 @@ namespace ConsoleApp129
                                 break;
                         }
 
-                        if (newMap[newX, newY] is Field)
+                        if (newMap[newX, newY] is Enemy)
+                        {
+                            player.HP -= 1;
+                            if (player.HP <= 0)
+                            {
+                                player.Die();
+                            }
+                        }
+                        else if (newMap[newX, newY] is Field)
                         {
                             newMap[newX, newY] = map[i, j];
                             newMap[i, j] = new Field();

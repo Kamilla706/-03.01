@@ -2,6 +2,18 @@
 
 namespace ConsoleApp129
 {
+    internal class Player
+    {
+        public int HP = 5;
+        public void Die()
+        {
+            Console.Clear();
+            Console.WriteLine("You died, press any button.");
+            Console.ReadLine();
+            Environment.Exit(0);
+        }
+    }
+
     internal class Person : MapObject
     {
         int pointX;
@@ -21,7 +33,6 @@ namespace ConsoleApp129
     {
         public Hero(int X, int Y) : base(X, Y)
         {
-
         }
         public override char Rendering_on_the_map()
         {
