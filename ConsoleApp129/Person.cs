@@ -17,7 +17,7 @@ namespace ConsoleApp129
         {
             Console.Clear();
             Console.WriteLine("You died, press any button.");
-            Console.ReadLine();
+            Console.ReadKey();
             Environment.Exit(0);
         }
     }
