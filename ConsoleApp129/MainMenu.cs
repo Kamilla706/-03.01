@@ -41,6 +41,14 @@ namespace ConsoleApp129
                         }
                         break;
                 }
+                if (CheckMenu > 4)
+                {
+                    CheckMenu -= 1;
+                }
+                else if (CheckMenu < 1)
+                {
+                    CheckMenu += 1;
+                }
             }
         }
         void MenuRender(int CheckMenu)
@@ -74,6 +82,7 @@ namespace ConsoleApp129
         {
             Console.Clear();
             ConsoleKey key;
+            map.Drawing_the_map();
             while ((key = Console.ReadKey().Key) != ConsoleKey.Escape)
             {
                 Console.SetCursorPosition(0, 0);

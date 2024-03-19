@@ -37,6 +37,14 @@ namespace ConsoleApp129
                         }
                         break;
                 }
+                if (CheckMenu > 3)
+                {
+                    CheckMenu -= 1;
+                }
+                else if (CheckMenu < 1)
+                {
+                    CheckMenu += 1;
+                }
             }           
         }
         void MenuRender(int CheckMenu)
