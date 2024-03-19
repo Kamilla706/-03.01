@@ -1,4 +1,6 @@
 ﻿using System;
+using System.IO;
+using System.Runtime.Serialization.Formatters.Binary;
 
 namespace ConsoleApp129
 {
@@ -116,6 +118,9 @@ namespace ConsoleApp129
                             case ConsoleKey.RightArrow:
                                 newY = (j + 1) % map.GetLength(1);
                                 break;
+                            case ConsoleKey.F5:
+                                SaveGame();
+                                break;
                         }
 
                         if (newMap[newX, newY] is Enemy)
@@ -131,6 +136,35 @@ namespace ConsoleApp129
                 }
             }            
             Array.Copy(newMap, map, map.Length);
+        }
+        public void SaveGame()
+        {
+            Serialize("Save.bin", map);
+            Console.SetCursorPosition(0, 25);
+            Console.Write("Игра сохранена");
+            Console.ReadKey();
+            Console.Clear();
+        }
+        public void LoadGame()
+        {
+            MapObject[,] LoadMap = Deserialize("Save.bin");
+            Array.Copy(LoadMap, map, LoadMap.Length);
+        }
+        void Serialize(string fileName, MapObject[,] savemap)
+        {
+            using (FileStream stream = File.Create(fileName))
+            {
+                BinaryFormatter formatter = new BinaryFormatter();
+                formatter.Serialize(stream, savemap);
+            }
+        }
+        static MapObject[,] Deserialize (string fileName)
+        {
+            using (FileStream stream = File.OpenRead(fileName))
+            {
+                BinaryFormatter formatter = new BinaryFormatter();
+                return (MapObject[,])formatter.Deserialize(stream);
+            }
         }
     }
 }

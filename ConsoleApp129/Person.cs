@@ -6,9 +6,9 @@ namespace ConsoleApp129
     internal class Player
     {
         int HP = 5;
-        int Enemy_HP = 5;
-        int Attack = 3;
-        int Enemy_attack = 4;
+        //int Enemy_HP = 5;
+        //int Attack = 3;
+        //int Enemy_attack = 4;
 
         public void PlayerMenu()
         {
@@ -71,7 +71,7 @@ namespace ConsoleApp129
             Environment.Exit(0);
         }
     }
-
+    [Serializable]
     internal class Person : MapObject
     {
         int pointX;
@@ -86,7 +86,7 @@ namespace ConsoleApp129
             return '☺';
         }
     }
-
+    [Serializable]
     internal class Hero : Person
     {
         public Hero(int X, int Y) : base(X, Y)
@@ -98,7 +98,7 @@ namespace ConsoleApp129
             return '☻';
         }
     }
-
+    [Serializable]
     internal class Enemy : Person
     {
         public Enemy(int X, int Y) : base(X, Y)

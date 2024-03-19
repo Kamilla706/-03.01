@@ -5,8 +5,10 @@ namespace ConsoleApp129
 {
     internal class MainMenu
     {
+        Map map = new Map();
         public void StartMenu()
         {
+            map.Map_generation();
             int CheckMenu = 1;
             while (true)
             {
@@ -71,9 +73,7 @@ namespace ConsoleApp129
         void Game()
         {
             Console.Clear();
-            Map map = new Map();
             ConsoleKey key;
-            map.Map_generation();
             while ((key = Console.ReadKey().Key) != ConsoleKey.Escape)
             {
                 Console.SetCursorPosition(0, 0);
@@ -81,11 +81,11 @@ namespace ConsoleApp129
                 map.MovePersons(key);
                 map.Drawing_the_map();
             }
-
         }
         void Load()
         {
-
+            map.LoadGame();
+            Game();
         }
         void Options()
         {
