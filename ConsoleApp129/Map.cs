@@ -19,15 +19,15 @@ namespace ConsoleApp129
                     int A = rand.Next(100);
                     map[i, j] = new Field();
 
-                    if (A > 1 && A<6)
+                    if (A > 0 && A < Options.Opchens().Item1)
                     {
                         map[i, j] = new Wall();
                     }
-                    if (A < 1)
+                    if (A > Options.Opchens().Item1 && A < Options.Opchens().Item2)
                     {
                         map[i, j] = new Enemy(i, j);
                     }
-                    if (A > 5 && A < 10)
+                    if (A > Options.Opchens().Item2 && A < Options.Opchens().Item3)
                     {
                         map[i, j] = new Tree();
                     }
@@ -38,7 +38,6 @@ namespace ConsoleApp129
                 }
             }
         }
-       
         public void Drawing_the_map()
         {
             for (int i = 0; i < map.GetLength(0); i++)

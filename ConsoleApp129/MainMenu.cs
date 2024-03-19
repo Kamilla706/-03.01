@@ -6,6 +6,7 @@ namespace ConsoleApp129
     internal class MainMenu
     {
         Map map = new Map();
+        Options options = new Options();
         public void StartMenu()
         {
             map.Map_generation();
@@ -33,7 +34,7 @@ namespace ConsoleApp129
                                 Load();
                                 break;
                             case 3:
-                                Options();
+                                Option();
                                 break;
                             case 4:
                                 Environment.Exit(0);
@@ -96,9 +97,10 @@ namespace ConsoleApp129
             map.LoadGame();
             Game();
         }
-        void Options()
+        void Option()
         {
-
+            Options.Optoins();
+            map.Map_generation();
         }
     }
 }
