@@ -31,12 +31,9 @@ namespace ConsoleApp129
                                 Load();
                                 break;
                             case 3:
-                                Save();
-                                break;
-                            case 4:
                                 Options();
                                 break;
-                            case 5:
+                            case 4:
                                 Environment.Exit(0);
                                 break;
                         }
@@ -56,12 +53,9 @@ namespace ConsoleApp129
                     filePath = "Load_Button.txt";
                     break;
                 case 3:
-                    filePath = "Save_Button.txt";
-                    break;
-                case 4:
                     filePath = "Options_Button.txt";
                     break;
-                case 5:
+                case 4:
                     filePath = "Exit_Button.txt";
                     break;
             }
@@ -87,9 +81,6 @@ namespace ConsoleApp129
                 map.MovePersons(key);
                 map.Drawing_the_map();
             }
-        }
-        void Save()
-        {
 
         }
         void Load()
