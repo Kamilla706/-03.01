@@ -6,11 +6,11 @@ namespace ConsoleApp129
 {
     internal class Map
     {
-        Random rand = new Random();
-        MapObject[,] map = new MapObject[25, 25];
-        Player asuka = new Player();
+        Random rand = new Random(); 
+        MapObject[,] map = new MapObject[25, 25]; //создание игровой карты
+        Player asuka = new Player(); //создание класса игрока
 
-        public void Map_generation()
+        public void Map_generation() //метод генерации карты
         {
             for (int i = 0; i < map.GetLength(0); i++)
             {
@@ -19,7 +19,7 @@ namespace ConsoleApp129
                     int A = rand.Next(100);
                     map[i, j] = new Field();
 
-                    if (A > 0 && A < Options.Opchens().Item1)
+                    if (A > 0 && A < Options.Opchens().Item1) //расставление объектов на карте
                     {
                         map[i, j] = new Wall();
                     }
@@ -38,7 +38,7 @@ namespace ConsoleApp129
                 }
             }
         }
-        public void Drawing_the_map()
+        public void Drawing_the_map() //метод отрисовки карты
         {
             for (int i = 0; i < map.GetLength(0); i++)
             {
@@ -51,7 +51,7 @@ namespace ConsoleApp129
             }
         }
         
-        public void MovePersons()
+        public void MovePersons() //метод перемещения врагов
         {
                 MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];   
                 Array.Copy(map, newMap, map.Length);
@@ -62,8 +62,8 @@ namespace ConsoleApp129
                     {
                         if (map[i, j] is Enemy)
                         {                            
-                            int direction = rand.Next(4);
-                            int newX = i, newY = j;
+                            int direction = rand.Next(4); //выбор направления перемещения
+                            int newX = i, newY = j; //координаты перемещения
                             switch (direction)
                             {
                                 case 0:
@@ -80,7 +80,7 @@ namespace ConsoleApp129
                                     break;
                             }
 
-                            if (newMap[newX, newY] is Field)
+                            if (newMap[newX, newY] is Field) //проверка пусто ли новое место
                             {
                                 newMap[newX, newY] = map[i, j];
                                 newMap[i, j] = new Field();
@@ -91,7 +91,7 @@ namespace ConsoleApp129
                 Array.Copy(newMap, map, map.Length);
         }
         
-        public void MovePersons(ConsoleKey key)
+        public void MovePersons(ConsoleKey key) //передвижение игрока
         {            
             MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];            
             Array.Copy(map, newMap, map.Length);
@@ -122,7 +122,7 @@ namespace ConsoleApp129
                                 break;
                         }
 
-                        if (newMap[newX, newY] is Enemy)
+                        if (newMap[newX, newY] is Enemy) //вызов сражения при наступании на врага
                         {
                             asuka.PlayerMenu();
                         }
@@ -136,7 +136,7 @@ namespace ConsoleApp129
             }            
             Array.Copy(newMap, map, map.Length);
         }
-        public void SaveGame()
+        public void SaveGame() //метод сохранения игры
         {
             Serialize("Save.bin", map);
             Console.SetCursorPosition(0, 25);
@@ -144,12 +144,12 @@ namespace ConsoleApp129
             Console.ReadKey();
             Console.Clear();
         }
-        public void LoadGame()
+        public void LoadGame() //метод загрузки игры
         {
-            MapObject[,] LoadMap = Deserialize("Save.bin");
-            Array.Copy(LoadMap, map, LoadMap.Length);
+            MapObject[,] LoadMap = Deserialize("Save.bin"); //загрузка сохранения
+            Array.Copy(LoadMap, map, LoadMap.Length); //отрисовка сохранения
         }
-        void Serialize(string fileName, MapObject[,] savemap)
+        void Serialize(string fileName, MapObject[,] savemap) //конвертация объектов карты в файл
         {
             using (FileStream stream = File.Create(fileName))
             {
@@ -157,7 +157,7 @@ namespace ConsoleApp129
                 formatter.Serialize(stream, savemap);
             }
         }
-        static MapObject[,] Deserialize (string fileName)
+        static MapObject[,] Deserialize (string fileName) //конвертация объектов из файла
         {
             using (FileStream stream = File.OpenRead(fileName))
             {

@@ -3,14 +3,14 @@ using System.IO;
 
 namespace ConsoleApp129
 {
-    internal class Player
+    internal class Player //класс игрока
     {
         int HP = 5;
         //int Enemy_HP = 5;
         //int Attack = 3;
         //int Enemy_attack = 4;
 
-        public void PlayerMenu()
+        public void PlayerMenu() //меню сражения с врагами
         {
             int CheckMenu = 1;
             while (true)
@@ -19,7 +19,7 @@ namespace ConsoleApp129
                 Console.SetCursorPosition(0, 0);
                 Console.Write($"Здоровье игрока: {HP}");
                 ConsoleKey key3;
-                MenuRender(CheckMenu);
+                MenuRender(CheckMenu); // отрисовка меню
                 switch (key3 = Console.ReadKey().Key)
                 {
                     case ConsoleKey.LeftArrow:
@@ -71,7 +71,7 @@ namespace ConsoleApp129
                 }
             }
         }
-        void Die()
+        void Die() //метод смерти игрока
         {
             Console.Clear();
             Console.WriteLine("You died, press any button.");
@@ -80,7 +80,7 @@ namespace ConsoleApp129
         }
     }
     [Serializable]
-    internal class Person : MapObject
+    internal class Person : MapObject //Общий класс для персонажей
     {
         int pointX;
         int pointY;
@@ -95,7 +95,7 @@ namespace ConsoleApp129
         }
     }
     [Serializable]
-    internal class Hero : Person
+    internal class Hero : Person //класс отрисовки игрока
     {
         public Hero(int X, int Y) : base(X, Y)
         {
@@ -107,7 +107,7 @@ namespace ConsoleApp129
         }
     }
     [Serializable]
-    internal class Enemy : Person
+    internal class Enemy : Person //класс отрисовки врага
     {
         public Enemy(int X, int Y) : base(X, Y)
         {

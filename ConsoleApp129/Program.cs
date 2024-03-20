@@ -6,9 +6,9 @@ namespace ConsoleApp129
     {
         static void Main(string[] args)
         {
-            MainMenu Game = new MainMenu();
+            MainMenu Game = new MainMenu(); //Объект класса главного меню
 
-            Game.StartMenu();
+            Game.StartMenu(); //запуск игры
         }
     }
 }

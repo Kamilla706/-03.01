@@ -3,7 +3,7 @@
 namespace ConsoleApp129
 {
     [Serializable]
-    internal abstract class MapObject
+    internal abstract class MapObject //классы объектов возможных на карте
     {
         public abstract char Rendering_on_the_map();
     }

@@ -5,9 +5,9 @@ namespace ConsoleApp129
 {
     internal class Options
     {
-        static int A = 10; //wall
-        static int B = 50; //enemy
-        static int C = 15;  //tree
+        static int A = 10; //шансы для спавна стен
+        static int B = 15; //шансы для спавна врагов
+        static int C = 15;  //шансы для спавна деревьев
 
         static public void Optoins()
         {
@@ -17,7 +17,7 @@ namespace ConsoleApp129
             {
                 Console.Clear();
                 ConsoleKey key;
-                MenuRenderer(CheckMenu);
+                MenuRenderer(CheckMenu); //отрисовка меню
                 switch (key = Console.ReadKey().Key)
                 {
                     case ConsoleKey.UpArrow:
@@ -31,22 +31,19 @@ namespace ConsoleApp129
                         {
                             case 1:
                                 Console.SetCursorPosition(22, 21);
-                                Console.Write("Введите процент для спавна врагов: ");
-                               
-                                Igil(ref B, ref A, ref C);
+                                Console.Write("Введите процент для спавна врагов: ");                          
+                                Igil(ref B, ref A, ref C); //метод для расчёта шансов
                                 Console.Clear();
                                 break;
                             case 2:
                                 Console.SetCursorPosition(22, 21);
                                 Console.Write("Введите процент для спавна стен: ");
-                               
                                 Igil(ref A, ref B, ref C);
                                 Console.Clear();
                                 break;
                             case 3:
                                 Console.SetCursorPosition(22, 21);
                                 Console.Write("Введите процент для спавна деревьев: ");
-                                
                                 Igil(ref C, ref A, ref B);
                                 Console.Clear();
                                 break;
@@ -91,7 +88,7 @@ namespace ConsoleApp129
             }
         }
 
-        static void Igil(ref int value, ref int value1, ref int value2)
+        static void Igil(ref int value, ref int value1, ref int value2) //метод расчёта шансов
         {
             value = int.Parse(Console.ReadLine());
             if(value> 100- (value1 + value2))
@@ -101,7 +98,7 @@ namespace ConsoleApp129
         }
 
 
-        public static (int,int,int) Opchens()
+        public static (int,int,int) Opchens() //метод возвращения шансов
         {
             return (A, B, C);
         }

@@ -5,18 +5,17 @@ namespace ConsoleApp129
 {
     internal class MainMenu
     {
-        Map map = new Map();
-        Options options = new Options();
-        public void StartMenu()
+        Map map = new Map(); //Создание объекта класса карты 
+        public void StartMenu() //метод главного меню
         {
-            map.Map_generation();
-            int CheckMenu = 1;
+            map.Map_generation(); // генерация карты
+            int CheckMenu = 1; // где находится пользователь в главном меню
             while (true)
             {
                 Console.Clear();
-                ConsoleKey key2;
-                MenuRender(CheckMenu);
-                switch (key2 = Console.ReadKey().Key)
+                ConsoleKey key2; //считывание нажатий
+                MenuRender(CheckMenu); //Отрисовка меню
+                switch (key2 = Console.ReadKey().Key) //Отслеживание нажатий пользователя
                 {
                     case ConsoleKey.LeftArrow:
                         CheckMenu -= 1;
@@ -25,7 +24,7 @@ namespace ConsoleApp129
                         CheckMenu += 1;
                         break;
                     case ConsoleKey.Enter:
-                        switch (CheckMenu)
+                        switch (CheckMenu) // запуск выбранной кнопки в меню
                         {
                             case 1:
                                 Game();
@@ -42,7 +41,7 @@ namespace ConsoleApp129
                         }
                         break;
                 }
-                if (CheckMenu > 4)
+                if (CheckMenu > 4) //проверка что бы пользователь не вышел за границы кнопок в меню
                 {
                     CheckMenu -= 1;
                 }
@@ -54,7 +53,7 @@ namespace ConsoleApp129
         }
         void MenuRender(int CheckMenu)
         {
-            string filePath = "Load_Button.txt";
+            string filePath = "Load_Button.txt"; //загрузка картинок с меню
             switch (CheckMenu)
             {
                 case 1:
@@ -70,7 +69,7 @@ namespace ConsoleApp129
                     filePath = "Exit_Button.txt";
                     break;
             }
-            using (StreamReader reader = new StreamReader(filePath))
+            using (StreamReader reader = new StreamReader(filePath)) //вывод изображения
             {
                 string line;
                 while ((line = reader.ReadLine()) != null)
@@ -83,23 +82,23 @@ namespace ConsoleApp129
         {
             Console.Clear();
             ConsoleKey key;
-            map.Drawing_the_map();
+            map.Drawing_the_map(); // отрисовка карты
             while ((key = Console.ReadKey().Key) != ConsoleKey.Escape)
             {
                 Console.SetCursorPosition(0, 0);
-                map.MovePersons();
-                map.MovePersons(key);
-                map.Drawing_the_map();
+                map.MovePersons(); //движение врагов
+                map.MovePersons(key); //движение персонажа
+                map.Drawing_the_map(); //отрисовка карты
             }
         }
         void Load()
         {
-            map.LoadGame();
+            map.LoadGame(); //загрузка игры из сохранения
             Game();
         }
         void Option()
         {
-            Options.Optoins();
+            Options.Optoins(); //загрузка меню настроек
             map.Map_generation();
         }
     }
