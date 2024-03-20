@@ -90,10 +90,18 @@ namespace ConsoleApp129
 
         static void Igil(ref int value, ref int value1, ref int value2) //метод расчёта шансов
         {
-            value = int.Parse(Console.ReadLine());
-            if(value> 100- (value1 + value2))
+            try // поиск исключений в расчётах
             {
-                value = 100 - (value1 + value2);
+                value = int.Parse(Console.ReadLine());
+                if (value > 100 - (value1 + value2))
+                {
+                    value = 100 - (value1 + value2);
+                }
+            }
+            catch (OptionsException e) //вывод результата исключения
+            {
+                Console.WriteLine(e.ToString());
+                Console.WriteLine("Код ошибки: " + e.Code);
             }
         }
 
