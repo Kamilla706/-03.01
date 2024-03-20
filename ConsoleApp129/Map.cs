@@ -49,8 +49,7 @@ namespace ConsoleApp129
                 }
                 Console.WriteLine();
             }
-        }
-        
+        }        
         public void MovePersons() //метод перемещения врагов
         {
                 MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];   
@@ -89,8 +88,7 @@ namespace ConsoleApp129
                     }
                 }                
                 Array.Copy(newMap, map, map.Length);
-        }
-        
+        }        
         public void MovePersons(ConsoleKey key) //передвижение игрока
         {            
             MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];            
@@ -133,7 +131,7 @@ namespace ConsoleApp129
                         }
                     }
                 }
-            }            
+            }
             Array.Copy(newMap, map, map.Length);
         }
         public void SaveGame() //метод сохранения игры
@@ -160,6 +158,7 @@ namespace ConsoleApp129
         static MapObject[,] Deserialize (string fileName) //конвертация объектов из файла
         {
             using (FileStream stream = File.OpenRead(fileName))
+
             {
                 BinaryFormatter formatter = new BinaryFormatter();
                 return (MapObject[,])formatter.Deserialize(stream);

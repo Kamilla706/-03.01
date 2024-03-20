@@ -5,9 +5,9 @@ namespace ConsoleApp129
 {
     internal class Options
     {
-        static int A = 10; //шансы для спавна стен
+        static int A = 12; //шансы для спавна стен
         static int B = 15; //шансы для спавна врагов
-        static int C = 15;  //шансы для спавна деревьев
+        static int C = 20;  //шансы для спавна деревьев
 
         static public void Optoins()
         {
@@ -87,7 +87,6 @@ namespace ConsoleApp129
                 }
             }
         }
-
         static void Igil(ref int value, ref int value1, ref int value2) //метод расчёта шансов
         {
             try // поиск исключений в расчётах
@@ -104,12 +103,9 @@ namespace ConsoleApp129
                 Console.WriteLine("Код ошибки: " + e.Code);
             }
         }
-
-
         public static (int,int,int) Opchens() //метод возвращения шансов
         {
             return (A, B, C);
-        }
-      
+        }     
     }
 }

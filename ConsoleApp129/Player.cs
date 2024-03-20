@@ -1,0 +1,198 @@
+﻿using System;
+using System.IO;
+
+namespace ConsoleApp129
+{
+    internal class Player //класс игрока
+    {
+        Random rand = new Random();
+        int HP = 5; //здоровье игрока 
+        int Enemy_HP = 0; //здоровье врага
+        int Enemy_Armor = 0; //броня врага
+        int Pl_Armor = 7; //броня игрока
+
+        public void PlayerMenu() //меню сражения с врагами
+        {
+            Enemy_Armor = rand.Next(7, 21); //случайно выставляем данные для врага
+            Enemy_HP = rand.Next(1, 10);
+            int CheckMenu = 1; //переменная выбора в меню
+            while (Enemy_HP > 0) //условия что пока все живы игра продолжается
+            {
+                if (HP >= 1)
+                {
+                    Console.Clear();
+                    Console.SetCursorPosition(0, 0);
+                    Console.Write($"Здоровье игрока: {HP}, Здоровье врага {Enemy_HP}");
+                    ConsoleKey key3;
+                    MenuRender(CheckMenu); // отрисовка меню
+                    switch (key3 = Console.ReadKey().Key)
+                    {
+                        case ConsoleKey.LeftArrow:
+                            CheckMenu -= 1;
+                            break;
+                        case ConsoleKey.RightArrow:
+                            CheckMenu += 1;
+                            break;
+                        case ConsoleKey.Enter:
+                            switch (CheckMenu)
+                            {
+                                case 1:
+                                    Battle(); //запуск битвы
+                                    break;
+                                case 2:
+                                    Peacful(); //запуск пощады
+                                    break;
+                                case 3:
+                                    Console.Clear(); //запуск выхода из боя
+                                    return;
+                            }
+                            break;
+                    }
+                    if (CheckMenu > 3)
+                    {
+                        CheckMenu -= 1;
+                    }
+                    else if (CheckMenu < 1)
+                    {
+                        CheckMenu += 1;
+                    }
+                }
+                else
+                {
+                    Die(); //смерть игрока
+                }
+            }
+        }
+        void MenuRender(int CheckMenu) //отрисовка меню
+        {
+            string filePath = "Attack.txt";
+            switch (CheckMenu)
+            {
+                case 1:
+                    filePath = "Attack.txt";
+                    break;
+                case 2:
+                    filePath = "Peac.txt";
+                    break;
+                case 3:
+                    filePath = "Away.txt";
+                    break;
+            }
+            using (StreamReader reader = new StreamReader(filePath))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    Console.WriteLine(line);
+                }
+            }
+        }
+        void Battle()
+        {
+            int D20 = rand.Next(1,21); //бросок кубиков для проверки
+            int D6 = rand.Next(1, 7);
+            Console.WriteLine($"Класс брони врага: {Enemy_Armor}, вы рвётесь в бой и выбрасываете: {D20}\nНажимайте для продолжения");
+            if (D20 >= Enemy_Armor) //пробивает ли игрок броню
+            {
+                Enemy_HP -= D6;
+                Console.WriteLine($"Вы пробиваете броню врага и наносите ему {D6} урона, у него {Enemy_HP} здоровья.");
+                Console.ReadKey();
+            }
+            else
+            {
+                Console.WriteLine("Броня не пробита(");
+                Console.ReadKey();
+            }
+            if (Enemy_HP > 0) //ход противника
+            {
+                D20 = rand.Next(1, 21);
+                D6 = rand.Next(1, 5);
+                if (D20 >= Pl_Armor)
+                {
+                    HP -= D6;
+                    Console.WriteLine($"Олег Жопомордов нападает на вас и срёт с уроном {D6}. У вас {HP} здоровья.");
+                    Console.ReadKey();
+                }
+                else
+                {
+                    Console.WriteLine("Олег не попадает по вам и срёт на себя");
+                    Console.ReadKey();
+                }
+            }
+            else
+            {
+                Console.WriteLine("Вы победили врага и получаете + 2 хп");
+                Console.ReadKey();
+                HP += 2;
+            }
+            Console.Clear();
+        }
+        void Peacful()
+        {
+            int A = rand.Next(1, 21); //кубики проверки
+            int B = rand.Next(1, 21);
+            int C = rand.Next(1, 21);
+            Console.WriteLine("Проверка на успех: " + A);
+            Console.WriteLine("1.Бросить кубик\n2.Использовать бонус(2 кубика и - 1хп)\n3.Уйти");
+            int choose = int.Parse(Console.ReadLine());
+            switch (choose)
+            {
+                case 1:
+                    Console.WriteLine($"Вы выбросили {B}");
+                    if (B > A) //проверка на побег
+                    {
+                        Console.WriteLine("Вы успешно сбежали!(засцал). Нажмите для продолжения");
+                        Console.ReadKey();
+                        Console.Clear();
+                        Enemy_HP = 0;
+                        break;
+                    }
+                    else
+                    {
+                        HP -= 1;
+                        Console.WriteLine("Ха, неудача(((. Нажмите для продолжения");
+                        Console.ReadKey();
+                        Console.Clear();
+                        break;
+                    }
+                case 2: //проверка на побег с увеличенным шансом
+                    Console.WriteLine($"Вы выбросили {B} и {C}");
+                    HP -= 1;
+                    Console.WriteLine($"Вам выпали числа {B} + {C}. Ваш шанс: {B + C}");
+                    if (B + C > A)
+                    {
+                        Console.WriteLine("Вы успешно пощадили Врага");
+                        Console.WriteLine("Нажмите для продолжения...");
+                        Console.ReadKey();
+                        Enemy_HP = 0;
+                        Console.Clear();
+                        break;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Неудача (поплачь). Нажмите любую кнопку...");
+                        Console.ReadKey();
+                        Console.Clear();
+                        break;
+                    }
+                case 3: //побег без последствий
+                    Enemy_HP = 0;
+                    if (HP != 1)
+                    {
+                        HP -= 1;
+                    }
+                    Console.WriteLine($"Затаившись в кустах вы подождали пока враг уйдет но из за этого не успели в туалет. - 1 хп\nЗдоровье игрока {HP}\nДля продолжения нажмите кнопку");                        
+                    Console.ReadKey();
+                    Console.Clear();
+                    break;
+            }
+        }
+        void Die() //метод смерти игрока
+        {
+            Console.Clear();
+            Console.WriteLine("You died, press any button.");
+            Console.ReadKey();
+            Environment.Exit(0);
+        }
+    }
+}
