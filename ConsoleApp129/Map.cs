@@ -16,18 +16,18 @@ namespace ConsoleApp129
             {
                 for (int j = 0; j < map.GetLength(1); j++)
                 {
-                    int A = rand.Next(100);
+                    int Random_Number = rand.Next(100);
                     map[i, j] = new Field();
 
-                    if (A > 0 && A < Options.Opchens().Item1) //расставление объектов на карте
+                    if (Random_Number > 0 && Random_Number < Options.Opchens().Item1) //расставление объектов на карте
                     {
                         map[i, j] = new Wall();
                     }
-                    if (A > Options.Opchens().Item1 && A < Options.Opchens().Item2)
+                    if (Random_Number > Options.Opchens().Item1 && Random_Number < Options.Opchens().Item2)
                     {
                         map[i, j] = new Enemy(i, j);
                     }
-                    if (A > Options.Opchens().Item2 && A < Options.Opchens().Item3)
+                    if (Random_Number > Options.Opchens().Item2 && Random_Number < Options.Opchens().Item3)
                     {
                         map[i, j] = new Tree();
                     }
@@ -38,6 +38,7 @@ namespace ConsoleApp129
                 }
             }
         }
+
         public void Drawing_the_map() //метод отрисовки карты
         {
             for (int i = 0; i < map.GetLength(0); i++)
@@ -50,50 +51,51 @@ namespace ConsoleApp129
                 Console.WriteLine();
             }
         }        
+
         public void MovePersons() //метод перемещения врагов
         {
-                MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];   
-                Array.Copy(map, newMap, map.Length);
+            MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];   
+            Array.Copy(map, newMap, map.Length);
 
-                for (int i = 0; i < map.GetLength(0); i++)
+            for (int i = 0; i < map.GetLength(0); i++)
+            {
+                for (int j = 0; j < map.GetLength(1); j++)
                 {
-                    for (int j = 0; j < map.GetLength(1); j++)
-                    {
-                        if (map[i, j] is Enemy)
-                        {                            
-                            int direction = rand.Next(4); //выбор направления перемещения
-                            int newX = i, newY = j; //координаты перемещения
-                            switch (direction)
-                            {
-                                case 0:
-                                    newX = (i - 1 + map.GetLength(0)) % map.GetLength(0);
-                                    break;
-                                case 1:
-                                    newX = (i + 1) % map.GetLength(0);
-                                    break;
-                                case 2:
-                                    newY = (j - 1 + map.GetLength(1)) % map.GetLength(1);
-                                    break;
-                                case 3: 
-                                    newY = (j + 1) % map.GetLength(1);
-                                    break;
-                            }
-
-                            if (newMap[newX, newY] is Field) //проверка пусто ли новое место
-                            {
-                                newMap[newX, newY] = map[i, j];
-                                newMap[i, j] = new Field();
-                            }
+                    if (map[i, j] is Enemy)
+                    {                            
+                        int direction = rand.Next(4); //выбор направления перемещения
+                        int newX = i, newY = j; //координаты перемещения
+                        switch (direction)
+                        {
+                            case 0:
+                                newX = (i - 1 + map.GetLength(0)) % map.GetLength(0);
+                                break;
+                            case 1:
+                                newX = (i + 1) % map.GetLength(0);
+                                break;
+                            case 2:
+                                newY = (j - 1 + map.GetLength(1)) % map.GetLength(1);
+                                break;
+                            case 3: 
+                                newY = (j + 1) % map.GetLength(1);
+                                break;
+                        }
+                        if (newMap[newX, newY] is Field) //проверка пусто ли новое место
+                        {
+                            newMap[newX, newY] = map[i, j];
+                            newMap[i, j] = new Field();
                         }
                     }
-                }                
+                }
+            }                
                 Array.Copy(newMap, map, map.Length);
-        }        
+        }      
+        
         public void MovePersons(ConsoleKey key) //передвижение игрока
         {            
             MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];            
             Array.Copy(map, newMap, map.Length);
-            
+
             for (int i = 0; i < map.GetLength(0); i++)
             {
                 for (int j = 0; j < map.GetLength(1); j++)
@@ -119,7 +121,6 @@ namespace ConsoleApp129
                                 SaveGame();
                                 break;
                         }
-
                         if (newMap[newX, newY] is Enemy) //вызов сражения при наступании на врага
                         {
                             asuka.PlayerMenu();
@@ -135,6 +136,7 @@ namespace ConsoleApp129
             }
             Array.Copy(newMap, map, map.Length);
         }
+
         public void SaveGame() //метод сохранения игры
         {
             Serialize("Save.bin", map);
@@ -143,11 +145,13 @@ namespace ConsoleApp129
             Console.ReadKey();
             Console.Clear();
         }
+
         public void LoadGame() //метод загрузки игры
         {
             MapObject[,] LoadMap = Deserialize("Save.bin"); //загрузка сохранения
             Array.Copy(LoadMap, map, LoadMap.Length); //отрисовка сохранения
         }
+
         void Serialize(string fileName, MapObject[,] savemap) //конвертация объектов карты в файл
         {
             using (FileStream stream = File.Create(fileName))
@@ -156,10 +160,10 @@ namespace ConsoleApp129
                 formatter.Serialize(stream, savemap);
             }
         }
+
         static MapObject[,] Deserialize (string fileName) //конвертация объектов из файла
         {
             using (FileStream stream = File.OpenRead(fileName))
-
             {
                 BinaryFormatter formatter = new BinaryFormatter();
                 return (MapObject[,])formatter.Deserialize(stream);

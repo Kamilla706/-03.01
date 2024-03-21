@@ -5,9 +5,9 @@ namespace ConsoleApp129
 {
     internal class Options
     {
-        static int A = 12; //шансы для спавна стен
-        static int B = 15; //шансы для спавна врагов
-        static int C = 20;  //шансы для спавна деревьев
+        static int WallSpawn_Chance = 12; //шансы для спавна стен
+        static int EnemySpawn_Chance = 15; //шансы для спавна врагов
+        static int TreeSpawn_Chance = 20;  //шансы для спавна деревьев
 
         static public void Optoins()
         {
@@ -34,19 +34,19 @@ namespace ConsoleApp129
                                 case 1:
                                     Console.SetCursorPosition(22, 21);
                                     Console.Write("Введите процент для спавна врагов: ");
-                                    Igil(ref B, ref A, ref C); //метод для расчёта шансов
+                                    Calc_Chance(ref EnemySpawn_Chance, ref WallSpawn_Chance, ref TreeSpawn_Chance); //метод для расчёта шансов
                                     Console.Clear();
                                     break;
                                 case 2:
                                     Console.SetCursorPosition(22, 21);
                                     Console.Write("Введите процент для спавна стен: ");
-                                    Igil(ref A, ref B, ref C);
+                                    Calc_Chance(ref WallSpawn_Chance, ref EnemySpawn_Chance, ref TreeSpawn_Chance);
                                     Console.Clear();
                                     break;
                                 case 3:
                                     Console.SetCursorPosition(22, 21);
                                     Console.Write("Введите процент для спавна деревьев: ");
-                                    Igil(ref C, ref A, ref B);
+                                    Calc_Chance(ref TreeSpawn_Chance, ref WallSpawn_Chance, ref EnemySpawn_Chance);
                                     Console.Clear();
                                     break;
                             }
@@ -55,7 +55,6 @@ namespace ConsoleApp129
                             Console.WriteLine( e.ToString());
                             Console.ReadKey();
                         }
-
                         break;
                     case ConsoleKey.Escape:
                         escape = false;
@@ -71,6 +70,7 @@ namespace ConsoleApp129
                 }
             }
         }
+
         static void MenuRenderer(int CheckMenu)
         {
             string filePath = "Options_Enemy.txt";
@@ -95,7 +95,8 @@ namespace ConsoleApp129
                 }
             }
         }
-        static void Igil(ref int value, ref int value1, ref int value2) //метод расчёта шансов
+
+        static void Calc_Chance(ref int value, ref int value1, ref int value2) //метод расчёта шансов
         {
             try // поиск исключений в расчётах
             {
@@ -110,9 +111,10 @@ namespace ConsoleApp129
                 throw new OptionsException("Info", of);
             }
         }
+
         public static (int,int,int) Opchens() //метод возвращения шансов
         {
-            return (A, B, C);
+            return (WallSpawn_Chance, EnemySpawn_Chance, TreeSpawn_Chance);
         }     
     }
 }

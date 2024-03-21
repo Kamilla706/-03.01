@@ -27,7 +27,7 @@ namespace ConsoleApp129
                         switch (CheckMenu) // запуск выбранной кнопки в меню
                         {
                             case 1:
-                                Game();
+                                Start_Game();
                                 break;
                             case 2:
                                 Load();
@@ -51,6 +51,7 @@ namespace ConsoleApp129
                 }
             }
         }
+
         void MenuRender(int CheckMenu)
         {
             string filePath = "Load_Button.txt"; //загрузка картинок с меню
@@ -78,7 +79,8 @@ namespace ConsoleApp129
                 }
             }
         }
-        void Game()
+
+        void Start_Game()
         {
             Console.Clear();
             ConsoleKey key;
@@ -91,11 +93,13 @@ namespace ConsoleApp129
                 map.Drawing_the_map(); //отрисовка карты
             }
         }
+
         void Load()
         {
             map.LoadGame(); //загрузка игры из сохранения
-            Game();
+            Start_Game();
         }
+
         void Option()
         {
             Options.Optoins(); //загрузка меню настроек
