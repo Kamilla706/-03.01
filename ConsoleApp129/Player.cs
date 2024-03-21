@@ -6,7 +6,7 @@ namespace ConsoleApp129
     internal class Player //класс игрока
     {
         Random rand = new Random();
-        int Player_HP = 5; //здоровье игрока 
+        static int Player_HP = 5; //здоровье игрока 
         int Enemy_HP = 0; //здоровье врага
         int Enemy_Armor = 0; //броня врага
         int Player_Armor = 7; //броня игрока
