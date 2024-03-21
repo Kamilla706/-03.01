@@ -2,7 +2,7 @@
 
 namespace ConsoleApp129
 {
-    internal class OptionsException : Exception
+    internal class OptionsException : OverflowException
     {
         public int Code { get; } //Код ошибки
         public OptionsException (string message) : base(message) //конструкторы для ошибок

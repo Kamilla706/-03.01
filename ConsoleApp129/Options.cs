@@ -101,6 +101,7 @@ namespace ConsoleApp129
             {
                 Console.WriteLine(e.ToString());
                 Console.WriteLine("Код ошибки: " + e.Code);
+                Console.ReadKey();
             }
         }
         public static (int,int,int) Opchens() //метод возвращения шансов
