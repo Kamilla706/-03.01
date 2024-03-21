@@ -120,6 +120,9 @@ namespace ConsoleApp129
                             case ConsoleKey.F5:
                                 SaveGame();
                                 break;
+                            case ConsoleKey.Tab:
+                                asuka.Player_Inventory();
+                                break;
                         }
                         if (newMap[newX, newY] is Enemy) //вызов сражения при наступании на врага
                         {

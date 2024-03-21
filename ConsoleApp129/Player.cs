@@ -1,8 +1,21 @@
 ﻿using System;
 using System.IO;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace ConsoleApp129
 {
+    class InventoryObjects //Класс для списка объектов инвентаря
+    {
+        public string Name { get; set; } //название предмета
+        public int Recover { get; set; } //на сколько лечит хп
+        public int Count { get; set; }
+        public string Inventory_Object() //метод вывода основной информации
+        {
+            return $"{Name}: {Count}";
+        }
+    }
+
     internal class Player //класс игрока
     {
         Random rand = new Random();
@@ -10,6 +23,8 @@ namespace ConsoleApp129
         int Enemy_HP = 0; //здоровье врага
         int Enemy_Armor = 0; //броня врага
         int Player_Armor = 7; //броня игрока
+        List<InventoryObjects> Inventory = new List<InventoryObjects>() { new InventoryObjects() { Name = "BluePotion", Recover = 10, Count = 1 }, 
+        new InventoryObjects() { Name = "RedPotion", Recover = 15, Count = 1} };
 
         public void PlayerMenu() //меню сражения с врагами
         {
@@ -87,6 +102,58 @@ namespace ConsoleApp129
                     Console.WriteLine(line);
                 }
             }
+        }
+
+        public void Player_Inventory() //вызов инвентаря пользователя
+        {
+            int choose = 0;
+            Console.Clear();
+            string filePath = "Inventory.txt"; //Вывод изображения инвентаря
+            using (StreamReader reader = new StreamReader(filePath))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    Console.WriteLine(line);
+                }
+            }
+            Console.SetCursorPosition(0,23);
+            if (Inventory[0].Count != 0) //проверка на наличие предмета и вывод его на экран
+            {
+                Console.WriteLine($"1.{Inventory.ElementAt(0).Inventory_Object()}. У вас {Inventory[0].Count}\n");
+            }
+            if (Inventory[1].Count != 0)
+            {
+                Console.WriteLine($"2.{Inventory.ElementAt(1).Inventory_Object()}. У вас {Inventory[1].Count}\n");
+            }
+            Console.WriteLine($"3.Выход\n");
+            Console.Write("Выберете предмет для использования: ");
+            choose = int.Parse(Console.ReadLine());
+            switch (choose) //выбор предмета для использования
+            {
+                case 1:
+                    if (Inventory[0].Count != 0)
+                    {
+                        Player_HP += Inventory[0].Recover; //увеличения здоровья игрока
+                        Inventory[0].Count -= 1; //уменьшение количества предмета в инвентаре
+                        Console.WriteLine($"Здоровье увеличено на {Inventory[0].Recover}, сейчас ваше здоровье: {Player_HP}"); 
+                    }
+                    break;
+                case 2:
+                    if (Inventory[1].Count != 0)
+                    {
+                        Player_HP += Inventory[1].Recover;
+                        Inventory[1].Count -= 1;
+                        Console.WriteLine($"Здоровье увеличено на {Inventory[1].Recover}, сейчас ваше здоровье: {Player_HP}"); 
+                    }
+                    break;
+                case 3: //закрытие инвентаря
+                    Console.Clear();
+                    return;
+            }
+            Console.Write("Нажмите для продолжения...");
+            Console.ReadKey();
+            Console.Clear();
         }
 
         void Battle()

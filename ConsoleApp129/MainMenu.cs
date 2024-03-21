@@ -5,7 +5,7 @@ namespace ConsoleApp129
 {
     internal class MainMenu
     {
-        Map map = new Map(); //Создание объекта класса карты 
+        Map map = new Map(); //Создание объекта класса карты
         public void StartMenu() //метод главного меню
         {
             map.Map_generation(); // генерация карты
