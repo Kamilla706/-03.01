@@ -27,27 +27,35 @@ namespace ConsoleApp129
                         CheckMenu += 1;
                         break;
                     case ConsoleKey.Enter:
-                        switch (CheckMenu)
+                        try
                         {
-                            case 1:
-                                Console.SetCursorPosition(22, 21);
-                                Console.Write("Введите процент для спавна врагов: ");                          
-                                Igil(ref B, ref A, ref C); //метод для расчёта шансов
-                                Console.Clear();
-                                break;
-                            case 2:
-                                Console.SetCursorPosition(22, 21);
-                                Console.Write("Введите процент для спавна стен: ");
-                                Igil(ref A, ref B, ref C);
-                                Console.Clear();
-                                break;
-                            case 3:
-                                Console.SetCursorPosition(22, 21);
-                                Console.Write("Введите процент для спавна деревьев: ");
-                                Igil(ref C, ref A, ref B);
-                                Console.Clear();
-                                break;
+                            switch (CheckMenu)
+                            {
+                                case 1:
+                                    Console.SetCursorPosition(22, 21);
+                                    Console.Write("Введите процент для спавна врагов: ");
+                                    Igil(ref B, ref A, ref C); //метод для расчёта шансов
+                                    Console.Clear();
+                                    break;
+                                case 2:
+                                    Console.SetCursorPosition(22, 21);
+                                    Console.Write("Введите процент для спавна стен: ");
+                                    Igil(ref A, ref B, ref C);
+                                    Console.Clear();
+                                    break;
+                                case 3:
+                                    Console.SetCursorPosition(22, 21);
+                                    Console.Write("Введите процент для спавна деревьев: ");
+                                    Igil(ref C, ref A, ref B);
+                                    Console.Clear();
+                                    break;
+                            }
                         }
+                        catch (OptionsException e ) when (e.InnerException != null){
+                            Console.WriteLine( e.ToString());
+                            Console.ReadKey();
+                        }
+
                         break;
                     case ConsoleKey.Escape:
                         escape = false;
@@ -97,11 +105,9 @@ namespace ConsoleApp129
                     value = 100 - (value1 + value2);
                 }
             }
-            catch (OptionsException e) //вывод результата исключения
+            catch (OverflowException of)//вывод результата исключения
             {
-                Console.WriteLine(e.ToString());
-                Console.WriteLine("Код ошибки: " + e.Code);
-                Console.ReadKey();
+                throw new OptionsException("Info", of);
             }
         }
         public static (int,int,int) Opchens() //метод возвращения шансов

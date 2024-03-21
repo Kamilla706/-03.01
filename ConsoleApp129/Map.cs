@@ -123,6 +123,7 @@ namespace ConsoleApp129
                         if (newMap[newX, newY] is Enemy) //вызов сражения при наступании на врага
                         {
                             asuka.PlayerMenu();
+                            newMap[newX, newY] = new Field();
                         }
                         else if (newMap[newX, newY] is Field)
                         {
