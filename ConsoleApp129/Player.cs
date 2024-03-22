@@ -23,8 +23,8 @@ namespace ConsoleApp129
         int Enemy_HP = 0; //здоровье врага
         int Enemy_Armor = 0; //броня врага
         int Player_Armor = 7; //броня игрока
-        List<InventoryObjects> Inventory = new List<InventoryObjects>() { new InventoryObjects() { Name = "BluePotion", Recover = 10, Count = 1 }, 
-        new InventoryObjects() { Name = "RedPotion", Recover = 15, Count = 1} };
+        List<InventoryObjects> Inventory = new List<InventoryObjects>() { new InventoryObjects() { Name = "BlueHealthPotion", Recover = 10, Count = 1 },
+        new InventoryObjects() { Name = "RedHealthPotion", Recover = 15, Count = 1}, new InventoryObjects { Name = "ArmorPotion", Recover = 2, Count = 2 } };
 
         public void PlayerMenu() //меню сражения с врагами
         {
@@ -61,6 +61,9 @@ namespace ConsoleApp129
                                     Console.Clear(); //запуск выхода из боя
                                     return;
                             }
+                            break;
+                        case ConsoleKey.Tab:
+                            Player_Inventory();
                             break;
                     }
                     if (CheckMenu > 3)
@@ -118,39 +121,32 @@ namespace ConsoleApp129
                 }
             }
             Console.SetCursorPosition(0,23);
-            if (Inventory[0].Count != 0) //проверка на наличие предмета и вывод его на экран
+            Console.WriteLine($"У вас: Здоровье {Player_HP}, броня {Player_Armor}\n"); //Вывод информации об игроке
+            for (int i = 0; i < Inventory.Count(); i++) //вывод предметов инвентаря
             {
-                Console.WriteLine($"1.{Inventory.ElementAt(0).Inventory_Object()}. У вас {Inventory[0].Count}\n");
+                if (Inventory[i].Count > 0)
+                {
+                    Console.WriteLine($"{i + 1}.{Inventory.ElementAt(i).Name}. У вас {Inventory[i].Count}");
+                }
             }
-            if (Inventory[1].Count != 0)
-            {
-                Console.WriteLine($"2.{Inventory.ElementAt(1).Inventory_Object()}. У вас {Inventory[1].Count}\n");
-            }
-            Console.WriteLine($"3.Выход\n");
+            Console.WriteLine($"{Inventory.Count + 1}.Выход\n");
             Console.Write("Выберете предмет для использования: ");
             choose = int.Parse(Console.ReadLine());
-            switch (choose) //выбор предмета для использования
+            if (choose != Inventory.Count + 1) //выбор предмета для использования
             {
-                case 1:
-                    if (Inventory[0].Count != 0)
-                    {
-                        Player_HP += Inventory[0].Recover; //увеличения здоровья игрока
-                        Inventory[0].Count -= 1; //уменьшение количества предмета в инвентаре
-                        Console.WriteLine($"Здоровье увеличено на {Inventory[0].Recover}, сейчас ваше здоровье: {Player_HP}"); 
-                    }
-                    break;
-                case 2:
-                    if (Inventory[1].Count != 0)
-                    {
-                        Player_HP += Inventory[1].Recover;
-                        Inventory[1].Count -= 1;
-                        Console.WriteLine($"Здоровье увеличено на {Inventory[1].Recover}, сейчас ваше здоровье: {Player_HP}"); 
-                    }
-                    break;
-                case 3: //закрытие инвентаря
-                    Console.Clear();
-                    return;
-            }
+                if (Inventory.ElementAt(choose - 1).Name != "ArmorPotion")
+                {
+                    Player_HP += Inventory.ElementAt(choose - 1).Recover; //увеличение характеристики
+                    Inventory.ElementAt(choose - 1).Count -= 1; //удаление из инввентаря
+                    Console.WriteLine($"Вы выпили зелье здоровья. Здоровье увеличено на {Inventory.ElementAt(choose - 1).Recover}"); //информация для игрока
+                }
+                else if (Inventory.ElementAt(choose - 1).Name == "ArmorPotion")
+                {
+                    Player_Armor += Inventory.ElementAt(choose - 1).Recover;
+                    Inventory.ElementAt(choose - 1).Count -= 1;
+                    Console.WriteLine($"Вы выпили зелье брони. Класс брони увеличен на {Inventory.ElementAt(choose - 1).Recover}");
+                }
+            }           
             Console.Write("Нажмите для продолжения...");
             Console.ReadKey();
             Console.Clear();
