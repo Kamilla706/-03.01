@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
+using System.Diagnostics;
 
 namespace ConsoleApp129
 {
@@ -128,6 +129,10 @@ namespace ConsoleApp129
                         {
                             asuka.PlayerMenu();
                             newMap[newX, newY] = new Field();
+                            if (EnemyCount() <= 1) //проверка на количество врагов
+                            {
+                                EndGame(); //метод конца игры
+                            }
                         }
                         else if (newMap[newX, newY] is Field)
                         {
@@ -138,6 +143,13 @@ namespace ConsoleApp129
                 }
             }
             Array.Copy(newMap, map, map.Length);
+        }
+
+        void EndGame() //метод конца игры
+        {
+            Console.Clear();
+            Process.Start(new ProcessStartInfo(@"EndGame.jpg") { UseShellExecute = true} ); //запуск процесса открытия фото с помощью стандартного приложения
+            Environment.Exit(0); //закрытие игры
         }
 
         public void SaveGame() //метод сохранения игры
@@ -171,6 +183,22 @@ namespace ConsoleApp129
                 BinaryFormatter formatter = new BinaryFormatter();
                 return (MapObject[,])formatter.Deserialize(stream);
             }
+        }
+
+        int EnemyCount() //подсчёт врагов
+        {
+            int counter = 0; //счётчик врагов
+            for (int i = 0; i < map.GetLength(0); i++)
+            {
+                for (int j = 0; j < map.GetLength(1); j++)
+                {
+                    if (map[i, j] is Enemy) //поиск координат врагов на карте
+                    {
+                        counter++; //подсчёт врагов
+                    }
+                }
+            }
+            return counter;
         }
     }
 }

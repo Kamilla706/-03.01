@@ -2,6 +2,7 @@
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
+using System.Diagnostics;
 
 namespace ConsoleApp129
 {
@@ -257,8 +258,7 @@ namespace ConsoleApp129
         void Player_Die() //метод смерти игрока
         {
             Console.Clear();
-            Console.WriteLine("You died, press any button.");
-            Console.ReadKey();
+            Process.Start(new ProcessStartInfo(@"Die.jpg") { UseShellExecute = true });
             Environment.Exit(0);
         }
     }
