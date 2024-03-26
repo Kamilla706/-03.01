@@ -10,7 +10,8 @@ namespace ConsoleApp129
     {
         public string Name { get; set; } //название предмета
         public int Recover { get; set; } //на сколько лечит хп
-        public int Count { get; set; }
+        public int Count { get; set; } //количество
+        public int Cost { get; set; } //стоимость
         public string Inventory_Object() //метод вывода основной информации
         {
             return $"{Name}: {Count}";
@@ -24,8 +25,9 @@ namespace ConsoleApp129
         int Enemy_HP = 0; //здоровье врага
         int Enemy_Armor = 0; //броня врага
         int Player_Armor = 7; //броня игрока
-        List<InventoryObjects> Inventory = new List<InventoryObjects>() { new InventoryObjects() { Name = "BlueHealthPotion", Recover = 10, Count = 1 },
-        new InventoryObjects() { Name = "RedHealthPotion", Recover = 15, Count = 1}, new InventoryObjects { Name = "ArmorPotion", Recover = 2, Count = 2 } };
+        int Coins = 3; //деньги игрока
+        List<InventoryObjects> Inventory = new List<InventoryObjects>() { new InventoryObjects() { Name = "BlueHealthPotion", Recover = 10, Count = 1, Cost = 3 },
+        new InventoryObjects() { Name = "RedHealthPotion", Recover = 15, Count = 1, Cost = 5}, new InventoryObjects { Name = "ArmorPotion", Recover = 2, Count = 2, Cost = 2 } };
 
         public void PlayerMenu() //меню сражения с врагами
         {
@@ -122,7 +124,7 @@ namespace ConsoleApp129
                 }
             }
             Console.SetCursorPosition(0,23);
-            Console.WriteLine($"У вас: Здоровье {Player_HP}, броня {Player_Armor}\n"); //Вывод информации об игроке
+            Console.WriteLine($"У вас: Здоровье {Player_HP}, броня {Player_Armor}, деньги: {Coins}\n"); //Вывод информации об игроке
             for (int i = 0; i < Inventory.Count(); i++) //вывод предметов инвентаря
             {
                 if (Inventory[i].Count > 0)
@@ -151,6 +153,53 @@ namespace ConsoleApp129
             Console.Write("Нажмите для продолжения...");
             Console.ReadKey();
             Console.Clear();
+        }
+
+        public void Trader_Menu() //метод торговли персонажа
+        {
+            while (true)
+            {
+                Console.Clear();
+                string filePath = "Trader.txt"; //Вывод изображения инвентаря
+                using (StreamReader reader = new StreamReader(filePath))
+                {
+                    string line;
+                    while ((line = reader.ReadLine()) != null)
+                    {
+                        Console.WriteLine(line);
+                    }
+                }
+                Console.SetCursorPosition(0, 23);
+                Console.Write($"У вас {Coins} монет."); //отображение монет
+                Console.SetCursorPosition(0, 24);
+                for (int i = 0; i < Inventory.Count(); i++) //вывод всех предметов возможных для покупки
+                {
+                    Console.WriteLine($"{i + 1}.{Inventory.ElementAt(i).Name}. Восстановление: {Inventory.ElementAt(i).Recover}. Стоимость: {Inventory.ElementAt(i).Cost}.");
+                }
+                Console.WriteLine($"{Inventory.Count + 1}.Выход");
+                Console.Write("Выберете предмет для покупки: ");
+                int choose = int.Parse(Console.ReadLine());
+                if (choose != Inventory.Count + 1) //выбор предмета для покупки
+                {
+                    if (Inventory.ElementAt(choose - 1).Cost <= Coins) //проверка хватает ли денег
+                    {
+                        Inventory.ElementAt(choose - 1).Count += 1; //добавление в инвентарь
+                        Coins -= Inventory.ElementAt(choose - 1).Cost; //вычитание стоимости предмета
+                        Console.Write($"Предмет {Inventory.ElementAt(choose - 1).Name} добавлен в инвентарь.");
+                    }
+                    else
+                    {
+                        Console.Write("Недостаточно средств."); //информация о недостатке монет
+                    }
+                }
+                else
+                {
+                    return;
+                }
+                Console.Write(" Нажмите для продолжения...");
+                Console.ReadKey();
+                Console.Clear(); 
+            }
         }
 
         void Battle()
@@ -187,7 +236,8 @@ namespace ConsoleApp129
             }
             else
             {
-                Console.WriteLine("Вы победили врага и получаете + 2 хп");
+                Console.WriteLine("Вы победили врага и получаете + 2 хп и + 3 монетки");
+                Coins += 3; //добавление монет за победу над врагом
                 Console.ReadKey();
                 Player_HP += 2;
             }
@@ -228,7 +278,8 @@ namespace ConsoleApp129
                     Console.WriteLine($"Вам выпали числа {PlayerCube_First} + {PlayerCube_Second}. Ваш шанс: {PlayerCube_First + PlayerCube_Second}");
                     if (PlayerCube_First + PlayerCube_Second > EnemyCube)
                     {
-                        Console.WriteLine("Вы успешно пощадили Врага");
+                        Console.WriteLine("Вы успешно пощадили Врага и получили + 1 монету");
+                        Coins += 1; //добавление монет за побег
                         Console.WriteLine("Нажмите для продолжения...");
                         Console.ReadKey();
                         Enemy_HP = 0;
@@ -248,7 +299,8 @@ namespace ConsoleApp129
                     {
                         Player_HP -= 1;
                     }
-                    Console.WriteLine($"Затаившись в кустах вы подождали пока враг уйдет но из за этого не успели в туалет. - 1 хп\nЗдоровье игрока {Player_HP}\nДля продолжения нажмите кнопку");                        
+                    Console.WriteLine($"Затаившись в кустах вы подождали пока враг уйдет но из за этого не успели в туалет. - 1 хп, но нашли монетку + 1\nЗдоровье игрока {Player_HP}\nДля продолжения нажмите кнопку");
+                    Coins += 1; //добавление монет за трусость
                     Console.ReadKey();
                     Console.Clear();
                     break;

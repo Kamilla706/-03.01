@@ -28,6 +28,10 @@ namespace ConsoleApp129
                     {
                         map[i, j] = new Enemy(i, j);
                     }
+                    if (Random_Number > 0 && Random_Number < 2)
+                    {
+                        map[i, j] = new Trader(i, j);
+                    }
                     if (Random_Number > Options.Opchens().Item2 && Random_Number < Options.Opchens().Item3)
                     {
                         map[i, j] = new Tree();
@@ -62,7 +66,7 @@ namespace ConsoleApp129
             {
                 for (int j = 0; j < map.GetLength(1); j++)
                 {
-                    if (map[i, j] is Enemy)
+                    if (map[i, j] is Enemy) //перемещение врагов
                     {                            
                         int direction = rand.Next(4); //выбор направления перемещения
                         int newX = i, newY = j; //координаты перемещения
@@ -78,6 +82,31 @@ namespace ConsoleApp129
                                 newY = (j - 1 + map.GetLength(1)) % map.GetLength(1);
                                 break;
                             case 3: 
+                                newY = (j + 1) % map.GetLength(1);
+                                break;
+                        }
+                        if (newMap[newX, newY] is Field) //проверка пусто ли новое место
+                        {
+                            newMap[newX, newY] = map[i, j];
+                            newMap[i, j] = new Field();
+                        }
+                    }
+                    if (map[i, j] is Trader) //перемещение торговцев
+                    {
+                        int direction = rand.Next(4);
+                        int newX = i, newY = j; //координаты перемещения
+                        switch (direction)
+                        {
+                            case 0:
+                                newX = (i - 1 + map.GetLength(0)) % map.GetLength(0);
+                                break;
+                            case 1:
+                                newX = (i + 1) % map.GetLength(0);
+                                break;
+                            case 2:
+                                newY = (j - 1 + map.GetLength(1)) % map.GetLength(1);
+                                break;
+                            case 3:
                                 newY = (j + 1) % map.GetLength(1);
                                 break;
                         }
@@ -133,6 +162,11 @@ namespace ConsoleApp129
                             {
                                 EndGame(); //метод конца игры
                             }
+                        }
+                        else if (newMap[newX, newY] is Trader)
+                        {
+                            asuka.Trader_Menu(); //вызов метода торговли
+                            Console.Clear();
                         }
                         else if (newMap[newX, newY] is Field)
                         {
