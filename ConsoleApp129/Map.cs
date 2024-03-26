@@ -189,6 +189,7 @@ namespace ConsoleApp129
         public void SaveGame() //метод сохранения игры
         {
             Serialize("Save.bin", map);
+            SerializationHelper.SerializeObject((SavesObject)Player.SaveObjects(), "Objects.bin"); //сохранение переменных
             Console.SetCursorPosition(0, 25);
             Console.Write("Игра сохранена");
             Console.ReadKey();
@@ -198,6 +199,8 @@ namespace ConsoleApp129
         public void LoadGame() //метод загрузки игры
         {
             MapObject[,] LoadMap = Deserialize("Save.bin"); //загрузка сохранения
+            SavesObject NewObjects = SerializationHelper.DeserializeObject<SavesObject>("Objects.bin"); //загрузка переменных
+            Player.LoadObjects(NewObjects); //установка значений из файла
             Array.Copy(LoadMap, map, LoadMap.Length); //отрисовка сохранения
         }
 

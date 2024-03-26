@@ -6,6 +6,16 @@ using System.Diagnostics;
 
 namespace ConsoleApp129
 {
+    [Serializable]
+    public class SavesObject //класс хранящий сохраненные переменные
+    {
+        public int S_Player_HP { get; set; } //значение здоровья игрока
+        public int S_Enemy_HP { get; set; } //значение здоровья врага
+        public int S_Enemy_Armor { get; set; } //значение брони врага
+        public int S_Player_Armor { get; set; } //значение брони врага
+        public int S_Coins { get; set; } //значение монет игрока
+    }
+
     class InventoryObjects //Класс для списка объектов инвентаря
     {
         public string Name { get; set; } //название предмета
@@ -312,6 +322,28 @@ namespace ConsoleApp129
             Console.Clear();
             Process.Start(new ProcessStartInfo(@"Die.jpg") { UseShellExecute = true });
             Environment.Exit(0);
+        }
+
+        public static SavesObject SaveObjects() //метод сохранения переменных
+        {
+            Player player = new Player();
+            SavesObject Objects = new SavesObject(); //сохранение переменных в объект класса 
+            Objects.S_Player_HP = Player_HP;
+            Objects.S_Enemy_HP = player. Enemy_HP;
+            Objects.S_Player_Armor = player.Player_Armor;
+            Objects.S_Enemy_Armor = player.Enemy_Armor;
+            Objects.S_Coins = player.Coins;
+            return Objects; //возвращает объект класса
+        }
+
+        public static void LoadObjects(SavesObject NewObjects) //метод загрузки объектов из файла
+        {
+            Player player = new Player();
+            Player_HP = NewObjects.S_Player_HP;
+            player.Enemy_HP = NewObjects.S_Enemy_HP;
+            player.Player_Armor = NewObjects.S_Player_Armor;
+            player.Enemy_Armor = NewObjects.S_Enemy_Armor;
+            player.Coins = NewObjects.S_Coins;
         }
     }
 }

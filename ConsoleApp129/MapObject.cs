@@ -9,7 +9,7 @@ namespace ConsoleApp129
     }
     [Serializable]
     internal class Wall : MapObject
-    {       
+    {
         public override char Rendering_on_the_map()
         {
             Console.ForegroundColor = ConsoleColor.Cyan;
