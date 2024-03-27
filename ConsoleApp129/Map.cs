@@ -5,12 +5,17 @@ using System.Diagnostics;
 
 namespace ConsoleApp129
 {
+    /// <summary>
+    /// Класс отвечает генерацию и передвижение по карте, а также взаимодействие с картой
+    /// </summary>
     internal class Map
     {
         Random rand = new Random(); 
         MapObject[,] map = new MapObject[25, 25]; //создание игровой карты
         Player asuka = new Player(); //создание класса игрока
-
+        /// <summary>
+        /// метод для генерации игровой карты
+        /// </summary>
         public void Map_generation() //метод генерации карты
         {
             for (int i = 0; i < map.GetLength(0); i++)
@@ -43,7 +48,9 @@ namespace ConsoleApp129
                 }
             }
         }
-
+        /// <summary>
+        /// отображение сгенерированной карты в консоли
+        /// </summary>
         public void Drawing_the_map() //метод отрисовки карты
         {
             for (int i = 0; i < map.GetLength(0); i++)
@@ -55,8 +62,10 @@ namespace ConsoleApp129
                 }
                 Console.WriteLine();
             }
-        }        
-
+        }
+        /// <summary>
+        /// передвижение врагов и торговцев по игровой карте
+        /// </summary>
         public void MovePersons() //метод перемещения врагов
         {
             MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];   
@@ -119,8 +128,11 @@ namespace ConsoleApp129
                 }
             }                
                 Array.Copy(newMap, map, map.Length);
-        }      
-        
+        }
+        /// <summary>
+        /// передвижение персонажа пользователя и взаимодействие с игровыми объектами
+        /// </summary>
+        /// <param name="key">получает нажатие пользователя на клавиатуре</param>
         public void MovePersons(ConsoleKey key) //передвижение игрока
         {            
             MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];            
@@ -178,14 +190,18 @@ namespace ConsoleApp129
             }
             Array.Copy(newMap, map, map.Length);
         }
-
+        /// <summary>
+        /// открывает концовку игры и закрывает программу
+        /// </summary>
         void EndGame() //метод конца игры
         {
             Console.Clear();
             Process.Start(new ProcessStartInfo(@"EndGame.jpg") { UseShellExecute = true} ); //запуск процесса открытия фото с помощью стандартного приложения
             Environment.Exit(0); //закрытие игры
         }
-
+        /// <summary>
+        /// сохранение сериализованных объектов в файл
+        /// </summary>
         public void SaveGame() //метод сохранения игры
         {
             Serialize("Save.bin", map);
@@ -195,7 +211,9 @@ namespace ConsoleApp129
             Console.ReadKey();
             Console.Clear();
         }
-
+        /// <summary>
+        /// загрузка дессериализованных объектов из файла в программу
+        /// </summary>
         public void LoadGame() //метод загрузки игры
         {
             MapObject[,] LoadMap = Deserialize("Save.bin"); //загрузка сохранения
@@ -203,7 +221,11 @@ namespace ConsoleApp129
             Player.LoadObjects(NewObjects); //установка значений из файла
             Array.Copy(LoadMap, map, LoadMap.Length); //отрисовка сохранения
         }
-
+        /// <summary>
+        /// сериализует игровую карту в файл
+        /// </summary>
+        /// <param name="fileName">хранит название файла сохранения</param>
+        /// <param name="savemap">карта, которую требуется сохранить</param>
         void Serialize(string fileName, MapObject[,] savemap) //конвертация объектов карты в файл
         {
             using (FileStream stream = File.Create(fileName))
@@ -212,7 +234,11 @@ namespace ConsoleApp129
                 formatter.Serialize(stream, savemap);
             }
         }
-
+        /// <summary>
+        /// возвращает поток данных из файла в игровую карту
+        /// </summary>
+        /// <param name="fileName">хранит имя десериализуемого файла</param>
+        /// <returns>загруженная карта</returns>
         static MapObject[,] Deserialize (string fileName) //конвертация объектов из файла
         {
             using (FileStream stream = File.OpenRead(fileName))
@@ -221,7 +247,10 @@ namespace ConsoleApp129
                 return (MapObject[,])formatter.Deserialize(stream);
             }
         }
-
+        /// <summary>
+        /// подсчёт врагов на карте
+        /// </summary>
+        /// <returns>количество врагов на карте</returns>
         int EnemyCount() //подсчёт врагов
         {
             int counter = 0; //счётчик врагов

@@ -3,9 +3,15 @@ using System.IO;
 
 namespace ConsoleApp129
 {
+    /// <summary>
+    /// Класс для работы главного меню
+    /// </summary>
     internal class MainMenu
     {
         Map map = new Map(); //Создание объекта класса карты
+        /// <summary>
+        /// Взаимодействие главного меню и пользователя
+        /// </summary>
         public void StartMenu() //метод главного меню
         {
             map.Map_generation(); // генерация карты
@@ -51,7 +57,10 @@ namespace ConsoleApp129
                 }
             }
         }
-
+        /// <summary>
+        /// Отрисовывает интерфейс главного меню
+        /// </summary>
+        /// <param name="CheckMenu">хранит выбранный пользователем вариант</param>
         void MenuRender(int CheckMenu)
         {
             string filePath = "Load_Button.txt"; //загрузка картинок с меню
@@ -79,7 +88,9 @@ namespace ConsoleApp129
                 }
             }
         }
-
+        /// <summary>
+        /// метод отрисовки игровой карты и движения игровых объектов
+        /// </summary>
         void Start_Game()
         {
             Console.Clear();
@@ -93,13 +104,17 @@ namespace ConsoleApp129
                 map.Drawing_the_map(); //отрисовка карты
             }
         }
-
+        /// <summary>
+        /// загружет сохранённую игру из файлов сохранения и запускает игру
+        /// </summary>
         void Load()
         {
             map.LoadGame(); //загрузка игры из сохранения
             Start_Game();
         }
-
+        /// <summary>
+        /// открывает меню настроек генерации карты
+        /// </summary>
         void Option()
         {
             Options.Optoins(); //загрузка меню настроек

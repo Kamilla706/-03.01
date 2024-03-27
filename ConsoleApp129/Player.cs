@@ -6,6 +6,9 @@ using System.Diagnostics;
 
 namespace ConsoleApp129
 {
+    /// <summary>
+    /// Класс используется для хранения сохранённых переменных и дальнейшей загрузки их в программу
+    /// </summary>
     [Serializable]
     public class SavesObject //класс хранящий сохраненные переменные
     {
@@ -15,19 +18,27 @@ namespace ConsoleApp129
         public int S_Player_Armor { get; set; } //значение брони врага
         public int S_Coins { get; set; } //значение монет игрока
     }
-
+    /// <summary>
+    /// Класс используется для хранения параметров объектов инвентаря
+    /// </summary>
     class InventoryObjects //Класс для списка объектов инвентаря
     {
         public string Name { get; set; } //название предмета
         public int Recover { get; set; } //на сколько лечит хп
         public int Count { get; set; } //количество
         public int Cost { get; set; } //стоимость
+        /// <summary>
+        /// вывод основной информации
+        /// </summary>
+        /// <returns>имя и количество предмета</returns>
         public string Inventory_Object() //метод вывода основной информации
         {
             return $"{Name}: {Count}";
         }
     }
-
+    /// <summary>
+    /// Класс инициализирует параметры игрока и отвечает за основной геймплей
+    /// </summary>
     internal class Player //класс игрока
     {
         Random rand = new Random();
@@ -38,7 +49,9 @@ namespace ConsoleApp129
         int Coins = 3; //деньги игрока
         List<InventoryObjects> Inventory = new List<InventoryObjects>() { new InventoryObjects() { Name = "BlueHealthPotion", Recover = 10, Count = 1, Cost = 3 },
         new InventoryObjects() { Name = "RedHealthPotion", Recover = 15, Count = 1, Cost = 5}, new InventoryObjects { Name = "ArmorPotion", Recover = 2, Count = 2, Cost = 2 } };
-
+        /// <summary>
+        /// запускает меню боя с врагом
+        /// </summary>
         public void PlayerMenu() //меню сражения с врагами
         {
             Enemy_Armor = rand.Next(7, 21); //случайно выставляем данные для врага
@@ -94,7 +107,10 @@ namespace ConsoleApp129
                 }
             }
         }
-
+        /// <summary>
+        /// Отрисовывает интерфейс главного меню
+        /// </summary>
+        /// <param name="CheckMenu">хранит выбранный пользователем вариант</param>
         void MenuRender(int CheckMenu) //отрисовка меню
         {
             string filePath = "Attack.txt";
@@ -119,7 +135,9 @@ namespace ConsoleApp129
                 }
             }
         }
-
+        /// <summary>
+        /// отвечает за вывод изображения инвентаря и использование предметов пользователем
+        /// </summary>
         public void Player_Inventory() //вызов инвентаря пользователя
         {
             int choose = 0;
@@ -164,7 +182,9 @@ namespace ConsoleApp129
             Console.ReadKey();
             Console.Clear();
         }
-
+        /// <summary>
+        /// метод магазина торговца. Отвечает за торговлю предметами
+        /// </summary>
         public void Trader_Menu() //метод торговли персонажа
         {
             while (true)
@@ -211,7 +231,9 @@ namespace ConsoleApp129
                 Console.Clear(); 
             }
         }
-
+        /// <summary>
+        /// метод стандартной атаки игрока и ответной атаки врага
+        /// </summary>
         void Battle()
         {
             int D20 = rand.Next(1,21); //бросок кубиков для проверки
@@ -253,7 +275,9 @@ namespace ConsoleApp129
             }
             Console.Clear();
         }
-
+        /// <summary>
+        /// метод пощады врага. При успешном броске кубика засчитывает победу игроку, но с условием потери очков здоровья в случае использования
+        /// </summary>
         void Peacful()
         {
             int EnemyCube = rand.Next(1, 21); //кубики проверки
@@ -316,14 +340,19 @@ namespace ConsoleApp129
                     break;
             }
         }
-
+        /// <summary>
+        /// запускается в случае смерти игрока и заканчивает игру
+        /// </summary>
         void Player_Die() //метод смерти игрока
         {
             Console.Clear();
             Process.Start(new ProcessStartInfo(@"Die.jpg") { UseShellExecute = true });
             Environment.Exit(0);
         }
-
+        /// <summary>
+        /// сохраняет значения переменных, данных об игроке в отдельный файл сохранения
+        /// </summary>
+        /// <returns>возращает объект класса с сохранёнными данными</returns>
         public static SavesObject SaveObjects() //метод сохранения переменных
         {
             Player player = new Player();
@@ -335,7 +364,10 @@ namespace ConsoleApp129
             Objects.S_Coins = player.Coins;
             return Objects; //возвращает объект класса
         }
-
+        /// <summary>
+        /// загружает данные и игрока и переменные сохранённые из файла в программу
+        /// </summary>
+        /// <param name="NewObjects">объект класса с сохранёнными данными</param>
         public static void LoadObjects(SavesObject NewObjects) //метод загрузки объектов из файла
         {
             Player player = new Player();
