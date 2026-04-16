@@ -3,7 +3,7 @@
 namespace ConsoleApp129
 {
     /// <summary>
-    /// Класс используется для отображения объектов на карте
+    /// класс игровых объектов
     /// </summary>
     [Serializable]
     internal abstract class MapObject //классы объектов возможных на карте
@@ -11,11 +11,11 @@ namespace ConsoleApp129
         /// <summary>
         /// отображает объект на карте
         /// </summary>
-        /// <returns>отображает объект на карте</returns>
+        /// <returns>символ для отображения объекта на карте</returns>
         public abstract char Rendering_on_the_map();
     }
     /// <summary>
-    /// отвечает за отображение стен на карте
+    /// класс стены
     /// </summary>
     [Serializable]
     internal class Wall : MapObject
@@ -27,7 +27,7 @@ namespace ConsoleApp129
         }
     }
     /// <summary>
-    /// отвечает за отображение полей на карте
+    /// класс игрового поля
     /// </summary>
     [Serializable]
     internal class Field : MapObject
@@ -39,7 +39,7 @@ namespace ConsoleApp129
         }
     }
     /// <summary>
-    /// отвечает за отображение деревьев на карте
+    /// класс деревьев
     /// </summary>
     [Serializable]
     internal class Tree : MapObject

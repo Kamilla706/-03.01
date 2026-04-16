@@ -1,381 +1,207 @@
-﻿using System;
-using System.IO;
+using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Diagnostics;
 
 namespace ConsoleApp129
 {
     /// <summary>
-    /// Класс используется для хранения сохранённых переменных и дальнейшей загрузки их в программу
+    /// Класс используется для хранения сохранённых переменных и дальнейшей загрузки их в программу.
     /// </summary>
     [Serializable]
-    public class SavesObject //класс хранящий сохраненные переменные
+    public class SavesObject
     {
-        public int S_Player_HP { get; set; } //значение здоровья игрока
-        public int S_Enemy_HP { get; set; } //значение здоровья врага
-        public int S_Enemy_Armor { get; set; } //значение брони врага
-        public int S_Player_Armor { get; set; } //значение брони врага
-        public int S_Coins { get; set; } //значение монет игрока
+        public int S_Player_HP { get; set; }
+
+        public int S_Enemy_HP { get; set; }
+
+        public int S_Enemy_Armor { get; set; }
+
+        public int S_Player_Armor { get; set; }
+
+        public int S_Coins { get; set; }
+
+        public int BlueHealthPotionCount { get; set; }
+
+        public int RedHealthPotionCount { get; set; }
+
+        public int ArmorPotionCount { get; set; }
     }
+
     /// <summary>
-    /// Класс используется для хранения параметров объектов инвентаря
+    /// Класс используется для хранения параметров объектов инвентаря.
     /// </summary>
-    class InventoryObjects //Класс для списка объектов инвентаря
+    [Serializable]
+    internal class InventoryObjects
     {
-        public string Name { get; set; } //название предмета
-        public int Recover { get; set; } //на сколько лечит хп
-        public int Count { get; set; } //количество
-        public int Cost { get; set; } //стоимость
+        public string Name { get; set; }
+
+        public int Recover { get; set; }
+
+        public int Count { get; set; }
+
+        public int Cost { get; set; }
+
         /// <summary>
-        /// вывод основной информации
+        /// Вывод основной информации.
         /// </summary>
-        /// <returns>имя и количество предмета</returns>
-        public string Inventory_Object() //метод вывода основной информации
+        /// <returns>Имя и количество предмета.</returns>
+        public string Inventory_Object()
         {
             return $"{Name}: {Count}";
         }
     }
+
     /// <summary>
-    /// Класс инициализирует параметры игрока и отвечает за основной геймплей
+    /// Класс хранит текущее состояние игрока.
     /// </summary>
-    internal class Player //класс игрока
+    [Serializable]
+    internal class PlayerState
     {
-        Random rand = new Random();
-        static int Player_HP = 5; //здоровье игрока 
-        int Enemy_HP = 0; //здоровье врага
-        int Enemy_Armor = 0; //броня врага
-        int Player_Armor = 7; //броня игрока
-        int Coins = 3; //деньги игрока
-        List<InventoryObjects> Inventory = new List<InventoryObjects>() { new InventoryObjects() { Name = "BlueHealthPotion", Recover = 10, Count = 1, Cost = 3 },
-        new InventoryObjects() { Name = "RedHealthPotion", Recover = 15, Count = 1, Cost = 5}, new InventoryObjects { Name = "ArmorPotion", Recover = 2, Count = 2, Cost = 2 } };
-        /// <summary>
-        /// запускает меню боя с врагом
-        /// </summary>
-        public void PlayerMenu() //меню сражения с врагами
+        public int PlayerHP { get; set; } = 5;
+
+        public int EnemyHP { get; set; }
+
+        public int EnemyArmor { get; set; }
+
+        public int PlayerArmor { get; set; } = 7;
+
+        public int Coins { get; set; } = 3;
+
+        public List<InventoryObjects> Inventory { get; } = new List<InventoryObjects>()
         {
-            Enemy_Armor = rand.Next(7, 21); //случайно выставляем данные для врага
-            Enemy_HP = rand.Next(1, 10);
-            int CheckMenu = 1; //переменная выбора в меню
-            while (Enemy_HP > 0) //условия что пока все живы игра продолжается
-            {
-                if (Player_HP >= 1)
-                {
-                    Console.Clear();
-                    Console.SetCursorPosition(0, 0);
-                    Console.Write($"Здоровье игрока: {Player_HP}, Здоровье врага {Enemy_HP}");
-                    ConsoleKey key3;
-                    MenuRender(CheckMenu); // отрисовка меню
-                    switch (key3 = Console.ReadKey().Key)
-                    {
-                        case ConsoleKey.LeftArrow:
-                            CheckMenu -= 1;
-                            break;
-                        case ConsoleKey.RightArrow:
-                            CheckMenu += 1;
-                            break;
-                        case ConsoleKey.Enter:
-                            switch (CheckMenu)
-                            {
-                                case 1:
-                                    Battle(); //запуск битвы
-                                    break;
-                                case 2:
-                                    Peacful(); //запуск пощады
-                                    break;
-                                case 3:
-                                    Console.Clear(); //запуск выхода из боя
-                                    return;
-                            }
-                            break;
-                        case ConsoleKey.Tab:
-                            Player_Inventory();
-                            break;
-                    }
-                    if (CheckMenu > 3)
-                    {
-                        CheckMenu -= 1;
-                    }
-                    else if (CheckMenu < 1)
-                    {
-                        CheckMenu += 1;
-                    }
-                }
-                else
-                {
-                    Player_Die(); //смерть игрока
-                }
-            }
-        }
+            new InventoryObjects() { Name = "BlueHealthPotion", Recover = 10, Count = 1, Cost = 3 },
+            new InventoryObjects() { Name = "RedHealthPotion", Recover = 15, Count = 1, Cost = 5 },
+            new InventoryObjects() { Name = "ArmorPotion", Recover = 2, Count = 2, Cost = 2 },
+        };
+    }
+
+    /// <summary>
+    /// Класс игрока координирует работу игровых сервисов.
+    /// </summary>
+    internal class Player
+    {
+        static Player currentPlayer;
+
+        readonly Random random = new Random();
+        readonly PlayerState state;
+        readonly InventoryService inventoryService;
+        readonly TradeService tradeService;
+        readonly CombatService combatService;
+
         /// <summary>
-        /// Отрисовывает интерфейс главного меню
+        /// Инициализирует новый экземпляр класса игрока.
         /// </summary>
-        /// <param name="CheckMenu">хранит выбранный пользователем вариант</param>
-        void MenuRender(int CheckMenu) //отрисовка меню
+        public Player()
         {
-            string filePath = "Attack.txt";
-            switch (CheckMenu)
-            {
-                case 1:
-                    filePath = "Attack.txt";
-                    break;
-                case 2:
-                    filePath = "Peac.txt";
-                    break;
-                case 3:
-                    filePath = "Away.txt";
-                    break;
-            }
-            using (StreamReader reader = new StreamReader(filePath))
-            {
-                string line;
-                while ((line = reader.ReadLine()) != null)
-                {
-                    Console.WriteLine(line);
-                }
-            }
+            state = new PlayerState();
+            inventoryService = new InventoryService(state);
+            tradeService = new TradeService(state);
+            combatService = new CombatService(state, random, inventoryService);
+            currentPlayer = this;
         }
+
         /// <summary>
-        /// отвечает за вывод изображения инвентаря и использование предметов пользователем
+        /// Запускает меню боя с врагом.
         /// </summary>
-        public void Player_Inventory() //вызов инвентаря пользователя
+        /// <returns>Результат завершения боя.</returns>
+        public BattleResult PlayerMenu()
         {
-            int choose = 0;
-            Console.Clear();
-            string filePath = "Inventory.txt"; //Вывод изображения инвентаря
-            using (StreamReader reader = new StreamReader(filePath))
+            BattleResult battleResult = combatService.StartBattle();
+            if (battleResult == BattleResult.PlayerDied)
             {
-                string line;
-                while ((line = reader.ReadLine()) != null)
-                {
-                    Console.WriteLine(line);
-                }
+                Player_Die();
             }
-            Console.SetCursorPosition(0,23);
-            Console.WriteLine($"У вас: Здоровье {Player_HP}, броня {Player_Armor}, деньги: {Coins}\n"); //Вывод информации об игроке
-            for (int i = 0; i < Inventory.Count(); i++) //вывод предметов инвентаря
-            {
-                if (Inventory[i].Count > 0)
-                {
-                    Console.WriteLine($"{i + 1}.{Inventory.ElementAt(i).Name}. У вас {Inventory[i].Count}");
-                }
-            }
-            Console.WriteLine($"{Inventory.Count + 1}.Выход\n");
-            Console.Write("Выберете предмет для использования: ");
-            choose = int.Parse(Console.ReadLine());
-            if (choose != Inventory.Count + 1) //выбор предмета для использования
-            {
-                if (Inventory.ElementAt(choose - 1).Name != "ArmorPotion")
-                {
-                    Player_HP += Inventory.ElementAt(choose - 1).Recover; //увеличение характеристики
-                    Inventory.ElementAt(choose - 1).Count -= 1; //удаление из инввентаря
-                    Console.WriteLine($"Вы выпили зелье здоровья. Здоровье увеличено на {Inventory.ElementAt(choose - 1).Recover}"); //информация для игрока
-                }
-                else if (Inventory.ElementAt(choose - 1).Name == "ArmorPotion")
-                {
-                    Player_Armor += Inventory.ElementAt(choose - 1).Recover;
-                    Inventory.ElementAt(choose - 1).Count -= 1;
-                    Console.WriteLine($"Вы выпили зелье брони. Класс брони увеличен на {Inventory.ElementAt(choose - 1).Recover}");
-                }
-            }           
-            Console.Write("Нажмите для продолжения...");
-            Console.ReadKey();
-            Console.Clear();
+
+            return battleResult;
         }
+
         /// <summary>
-        /// метод магазина торговца. Отвечает за торговлю предметами
+        /// Открывает инвентарь игрока.
         /// </summary>
-        public void Trader_Menu() //метод торговли персонажа
+        public void Player_Inventory()
         {
-            while (true)
-            {
-                Console.Clear();
-                string filePath = "Trader.txt"; //Вывод изображения инвентаря
-                using (StreamReader reader = new StreamReader(filePath))
-                {
-                    string line;
-                    while ((line = reader.ReadLine()) != null)
-                    {
-                        Console.WriteLine(line);
-                    }
-                }
-                Console.SetCursorPosition(0, 23);
-                Console.Write($"У вас {Coins} монет."); //отображение монет
-                Console.SetCursorPosition(0, 24);
-                for (int i = 0; i < Inventory.Count(); i++) //вывод всех предметов возможных для покупки
-                {
-                    Console.WriteLine($"{i + 1}.{Inventory.ElementAt(i).Name}. Восстановление: {Inventory.ElementAt(i).Recover}. Стоимость: {Inventory.ElementAt(i).Cost}.");
-                }
-                Console.WriteLine($"{Inventory.Count + 1}.Выход");
-                Console.Write("Выберете предмет для покупки: ");
-                int choose = int.Parse(Console.ReadLine());
-                if (choose != Inventory.Count + 1) //выбор предмета для покупки
-                {
-                    if (Inventory.ElementAt(choose - 1).Cost <= Coins) //проверка хватает ли денег
-                    {
-                        Inventory.ElementAt(choose - 1).Count += 1; //добавление в инвентарь
-                        Coins -= Inventory.ElementAt(choose - 1).Cost; //вычитание стоимости предмета
-                        Console.Write($"Предмет {Inventory.ElementAt(choose - 1).Name} добавлен в инвентарь.");
-                    }
-                    else
-                    {
-                        Console.Write("Недостаточно средств."); //информация о недостатке монет
-                    }
-                }
-                else
-                {
-                    return;
-                }
-                Console.Write(" Нажмите для продолжения...");
-                Console.ReadKey();
-                Console.Clear(); 
-            }
+            inventoryService.ShowInventory();
         }
+
         /// <summary>
-        /// метод стандартной атаки игрока и ответной атаки врага
+        /// Открывает меню торговли.
         /// </summary>
-        void Battle()
+        public void Trader_Menu()
         {
-            int D20 = rand.Next(1,21); //бросок кубиков для проверки
-            int D6 = rand.Next(1, 7);
-            Console.WriteLine($"Класс брони врага: {Enemy_Armor}, вы рвётесь в бой и выбрасываете: {D20}\nНажимайте для продолжения");
-            if (D20 >= Enemy_Armor) //пробивает ли игрок броню
-            {
-                Enemy_HP -= D6;
-                Console.WriteLine($"Вы пробиваете броню врага и наносите ему {D6} урона, у него {Enemy_HP} здоровья.");
-                Console.ReadKey();
-            }
-            else
-            {
-                Console.WriteLine("Броня не пробита(");
-                Console.ReadKey();
-            }
-            if (Enemy_HP > 0) //ход противника
-            {
-                D20 = rand.Next(1, 21);
-                D6 = rand.Next(1, 5);
-                if (D20 >= Player_Armor)
-                {
-                    Player_HP -= D6;
-                    Console.WriteLine($"Олег Жопомордов нападает на вас и срёт с уроном {D6}. У вас {Player_HP} здоровья.");
-                    Console.ReadKey();
-                }
-                else
-                {
-                    Console.WriteLine("Олег не попадает по вам и срёт на себя");
-                    Console.ReadKey();
-                }
-            }
-            else
-            {
-                Console.WriteLine("Вы победили врага и получаете + 2 хп и + 3 монетки");
-                Coins += 3; //добавление монет за победу над врагом
-                Console.ReadKey();
-                Player_HP += 2;
-            }
-            Console.Clear();
+            tradeService.ShowMenu();
         }
+
         /// <summary>
-        /// метод пощады врага. При успешном броске кубика засчитывает победу игроку, но с условием потери очков здоровья в случае использования
+        /// Запускается в случае смерти игрока и заканчивает игру.
         /// </summary>
-        void Peacful()
-        {
-            int EnemyCube = rand.Next(1, 21); //кубики проверки
-            int PlayerCube_First = rand.Next(1, 21);
-            int PlayerCube_Second = rand.Next(1, 21);
-            Console.WriteLine("Проверка на успех: " + EnemyCube);
-            Console.WriteLine("1.Бросить кубик\n2.Использовать бонус(2 кубика и - 1хп)\n3.Уйти");
-            int choose = int.Parse(Console.ReadLine());
-            switch (choose)
-            {
-                case 1:
-                    Console.WriteLine($"Вы выбросили {PlayerCube_First}");
-                    if (PlayerCube_First > EnemyCube) //проверка на побег
-                    {
-                        Console.WriteLine("Вы успешно сбежали!(засцал). Нажмите для продолжения");
-                        Console.ReadKey();
-                        Console.Clear();
-                        Enemy_HP = 0;
-                        break;
-                    }
-                    else
-                    {
-                        Player_HP -= 1;
-                        Console.WriteLine("Ха, неудача(((. Нажмите для продолжения");
-                        Console.ReadKey();
-                        Console.Clear();
-                        break;
-                    }
-                case 2: //проверка на побег с увеличенным шансом
-                    Console.WriteLine($"Вы выбросили {PlayerCube_First} и {PlayerCube_Second}");
-                    Player_HP -= 1;
-                    Console.WriteLine($"Вам выпали числа {PlayerCube_First} + {PlayerCube_Second}. Ваш шанс: {PlayerCube_First + PlayerCube_Second}");
-                    if (PlayerCube_First + PlayerCube_Second > EnemyCube)
-                    {
-                        Console.WriteLine("Вы успешно пощадили Врага и получили + 1 монету");
-                        Coins += 1; //добавление монет за побег
-                        Console.WriteLine("Нажмите для продолжения...");
-                        Console.ReadKey();
-                        Enemy_HP = 0;
-                        Console.Clear();
-                        break;
-                    }
-                    else
-                    {
-                        Console.WriteLine("Неудача (поплачь). Нажмите любую кнопку...");
-                        Console.ReadKey();
-                        Console.Clear();
-                        break;
-                    }
-                case 3: //побег без последствий
-                    Enemy_HP = 0;
-                    if (Player_HP != 1)
-                    {
-                        Player_HP -= 1;
-                    }
-                    Console.WriteLine($"Затаившись в кустах вы подождали пока враг уйдет но из за этого не успели в туалет. - 1 хп, но нашли монетку + 1\nЗдоровье игрока {Player_HP}\nДля продолжения нажмите кнопку");
-                    Coins += 1; //добавление монет за трусость
-                    Console.ReadKey();
-                    Console.Clear();
-                    break;
-            }
-        }
-        /// <summary>
-        /// запускается в случае смерти игрока и заканчивает игру
-        /// </summary>
-        void Player_Die() //метод смерти игрока
+        void Player_Die()
         {
             Console.Clear();
             Process.Start(new ProcessStartInfo(@"Die.jpg") { UseShellExecute = true });
             Environment.Exit(0);
         }
+
         /// <summary>
-        /// сохраняет значения переменных, данных об игроке в отдельный файл сохранения
+        /// Сохраняет состояние текущего игрока.
         /// </summary>
-        /// <returns>возращает объект класса с сохранёнными данными</returns>
-        public static SavesObject SaveObjects() //метод сохранения переменных
+        /// <returns>Объект с данными игрока.</returns>
+        public static SavesObject SaveObjects()
         {
-            Player player = new Player();
-            SavesObject Objects = new SavesObject(); //сохранение переменных в объект класса 
-            Objects.S_Player_HP = Player_HP;
-            Objects.S_Enemy_HP = player. Enemy_HP;
-            Objects.S_Player_Armor = player.Player_Armor;
-            Objects.S_Enemy_Armor = player.Enemy_Armor;
-            Objects.S_Coins = player.Coins;
-            return Objects; //возвращает объект класса
+            if (currentPlayer == null)
+            {
+                return new SavesObject();
+            }
+
+            return currentPlayer.CreateSaveObject();
         }
+
         /// <summary>
-        /// загружает данные и игрока и переменные сохранённые из файла в программу
+        /// Загружает состояние игрока из сохранения.
         /// </summary>
-        /// <param name="NewObjects">объект класса с сохранёнными данными</param>
-        public static void LoadObjects(SavesObject NewObjects) //метод загрузки объектов из файла
+        /// <param name="newObjects">Сохранённые данные игрока.</param>
+        public static void LoadObjects(SavesObject newObjects)
         {
-            Player player = new Player();
-            Player_HP = NewObjects.S_Player_HP;
-            player.Enemy_HP = NewObjects.S_Enemy_HP;
-            player.Player_Armor = NewObjects.S_Player_Armor;
-            player.Enemy_Armor = NewObjects.S_Enemy_Armor;
-            player.Coins = NewObjects.S_Coins;
+            if (currentPlayer == null)
+            {
+                currentPlayer = new Player();
+            }
+
+            currentPlayer.ApplySaveObject(newObjects);
+        }
+
+        /// <summary>
+        /// Формирует объект сохранения на основе текущего состояния.
+        /// </summary>
+        /// <returns>Объект сохранения.</returns>
+        SavesObject CreateSaveObject()
+        {
+            return new SavesObject()
+            {
+                S_Player_HP = state.PlayerHP,
+                S_Enemy_HP = state.EnemyHP,
+                S_Player_Armor = state.PlayerArmor,
+                S_Enemy_Armor = state.EnemyArmor,
+                S_Coins = state.Coins,
+                BlueHealthPotionCount = state.Inventory[0].Count,
+                RedHealthPotionCount = state.Inventory[1].Count,
+                ArmorPotionCount = state.Inventory[2].Count,
+            };
+        }
+
+        /// <summary>
+        /// Применяет загруженные данные к текущему игроку.
+        /// </summary>
+        /// <param name="newObjects">Сохранённые данные.</param>
+        void ApplySaveObject(SavesObject newObjects)
+        {
+            state.PlayerHP = newObjects.S_Player_HP;
+            state.EnemyHP = newObjects.S_Enemy_HP;
+            state.PlayerArmor = newObjects.S_Player_Armor;
+            state.EnemyArmor = newObjects.S_Enemy_Armor;
+            state.Coins = newObjects.S_Coins;
+            state.Inventory[0].Count = newObjects.BlueHealthPotionCount;
+            state.Inventory[1].Count = newObjects.RedHealthPotionCount;
+            state.Inventory[2].Count = newObjects.ArmorPotionCount;
         }
     }
 }

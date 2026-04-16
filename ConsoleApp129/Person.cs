@@ -3,7 +3,7 @@
 namespace ConsoleApp129
 {
     /// <summary>
-    /// отвечает за отображение существ
+    /// класс существ
     /// </summary>
     [Serializable]
     internal class Person : MapObject //Общий класс для персонажей
@@ -25,7 +25,7 @@ namespace ConsoleApp129
         }
     }
     /// <summary>
-    /// отображает игрока на карте
+    /// класс игрока
     /// </summary>
     [Serializable]
     internal class Hero : Person //класс отрисовки игрока
@@ -45,7 +45,7 @@ namespace ConsoleApp129
         }
     }
     /// <summary>
-    /// отображает врага на карте
+    /// класс врага
     /// </summary>
     [Serializable]
     internal class Enemy : Person //класс отрисовки врага
@@ -65,7 +65,7 @@ namespace ConsoleApp129
         }
     }
     /// <summary>
-    /// отображает врага на карте
+    /// класс торговца
     /// </summary>
     [Serializable]
     internal class Trader : Person //класс отрисовки торговцев

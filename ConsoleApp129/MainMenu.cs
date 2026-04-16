@@ -1,124 +1,147 @@
-﻿using System;
+using System;
 using System.IO;
 
 namespace ConsoleApp129
 {
     /// <summary>
-    /// Класс для работы главного меню
+    /// Класс для работы главного меню.
     /// </summary>
     internal class MainMenu
     {
-        Map map = new Map(); //Создание объекта класса карты
+        readonly Map map = new Map();
+
         /// <summary>
-        /// Взаимодействие главного меню и пользователя
+        /// Взаимодействие главного меню и пользователя.
         /// </summary>
-        public void StartMenu() //метод главного меню
+        public void StartMenu()
         {
-            map.Map_generation(); // генерация карты
-            int CheckMenu = 1; // где находится пользователь в главном меню
+            map.Map_generation();
+            int checkMenu = 1;
+
             while (true)
             {
                 Console.Clear();
-                ConsoleKey key2; //считывание нажатий
-                MenuRender(CheckMenu); //Отрисовка меню
-                switch (key2 = Console.ReadKey().Key) //Отслеживание нажатий пользователя
+                MenuRender(checkMenu);
+
+                switch (Console.ReadKey().Key)
                 {
                     case ConsoleKey.LeftArrow:
-                        CheckMenu -= 1;
+                        checkMenu -= 1;
                         break;
                     case ConsoleKey.RightArrow:
-                        CheckMenu += 1;
+                        checkMenu += 1;
                         break;
                     case ConsoleKey.Enter:
-                        switch (CheckMenu) // запуск выбранной кнопки в меню
-                        {
-                            case 1:
-                                Start_Game();
-                                break;
-                            case 2:
-                                Load();
-                                break;
-                            case 3:
-                                Option();
-                                break;
-                            case 4:
-                                Environment.Exit(0);
-                                break;
-                        }
+                        ExecuteMenuAction(checkMenu);
                         break;
                 }
-                if (CheckMenu > 4) //проверка что бы пользователь не вышел за границы кнопок в меню
+
+                if (checkMenu > 4)
                 {
-                    CheckMenu -= 1;
+                    checkMenu = 4;
                 }
-                else if (CheckMenu < 1)
+                else if (checkMenu < 1)
                 {
-                    CheckMenu += 1;
+                    checkMenu = 1;
                 }
             }
         }
+
         /// <summary>
-        /// Отрисовывает интерфейс главного меню
+        /// Отрисовывает интерфейс главного меню.
         /// </summary>
-        /// <param name="CheckMenu">хранит выбранный пользователем вариант</param>
-        void MenuRender(int CheckMenu)
+        /// <param name="checkMenu">Хранит выбранный пользователем вариант.</param>
+        void MenuRender(int checkMenu)
         {
-            string filePath = "Load_Button.txt"; //загрузка картинок с меню
-            switch (CheckMenu)
-            {
-                case 1:
-                    filePath = "Start_Button.txt";
-                    break;
-                case 2:
-                    filePath = "Load_Button.txt";
-                    break;
-                case 3:
-                    filePath = "Options_Button.txt";
-                    break;
-                case 4:
-                    filePath = "Exit_Button.txt";
-                    break;
-            }
-            using (StreamReader reader = new StreamReader(filePath)) //вывод изображения
-            {
-                string line;
-                while ((line = reader.ReadLine()) != null)
-                {
-                    Console.WriteLine(line);
-                }
-            }
+            ConsoleRenderer.RenderFromFile(GetMenuFilePath(checkMenu));
         }
+
         /// <summary>
-        /// метод отрисовки игровой карты и движения игровых объектов
+        /// Запускает игровой цикл.
         /// </summary>
         void Start_Game()
         {
             Console.Clear();
             ConsoleKey key;
-            map.Drawing_the_map(); // отрисовка карты
+            map.Drawing_the_map();
             while ((key = Console.ReadKey().Key) != ConsoleKey.Escape)
             {
                 Console.SetCursorPosition(0, 0);
-                map.MovePersons(); //движение врагов
-                map.MovePersons(key); //движение персонажа
-                map.Drawing_the_map(); //отрисовка карты
+                map.MovePersons();
+                map.MovePersons(key);
+                map.Drawing_the_map();
             }
         }
+
         /// <summary>
-        /// загружет сохранённую игру из файлов сохранения и запускает игру
+        /// Загружает игру из файлов сохранения.
         /// </summary>
         void Load()
         {
-            map.LoadGame(); //загрузка игры из сохранения
-            Start_Game();
+            try
+            {
+                map.LoadGame();
+                Start_Game();
+            }
+            catch (IOException)
+            {
+                Console.WriteLine("Файлы сохранения не найдены или повреждены.");
+                ConsoleRenderer.WaitForContinue();
+            }
         }
+
         /// <summary>
-        /// открывает меню настроек генерации карты
+        /// Открывает меню настроек генерации карты.
         /// </summary>
         void Option()
         {
-            Options.Optoins(); //загрузка меню настроек
+            Options.Optoins();
             map.Map_generation();
+        }
+
+        /// <summary>
+        /// Выполняет выбранное действие меню.
+        /// </summary>
+        /// <param name="checkMenu">Номер выбранного пункта.</param>
+        void ExecuteMenuAction(int checkMenu)
+        {
+            switch (checkMenu)
+            {
+                case 1:
+                    Start_Game();
+                    break;
+                case 2:
+                    Load();
+                    break;
+                case 3:
+                    Option();
+                    break;
+                case 4:
+                    Environment.Exit(0);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает путь к экрану выбранного пункта меню.
+        /// </summary>
+        /// <param name="checkMenu">Текущий выбранный пункт.</param>
+        /// <returns>Путь к файлу экрана.</returns>
+        static string GetMenuFilePath(int checkMenu)
+        {
+            switch (checkMenu)
+            {
+                case 1:
+                    return "Start_Button.txt";
+                case 2:
+                    return "Load_Button.txt";
+                case 3:
+                    return "Options_Button.txt";
+                case 4:
+                    return "Exit_Button.txt";
+                default:
+                    return "Load_Button.txt";
+            }
         }
     }
 }

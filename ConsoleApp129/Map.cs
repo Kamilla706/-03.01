@@ -1,46 +1,50 @@
-﻿using System;
-using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
+using System;
 using System.Diagnostics;
 
 namespace ConsoleApp129
 {
     /// <summary>
-    /// Класс отвечает генерацию и передвижение по карте, а также взаимодействие с картой
+    /// Класс отвечает за генерацию и передвижение по карте, а также взаимодействие с картой.
     /// </summary>
     internal class Map
     {
-        Random rand = new Random(); 
-        MapObject[,] map = new MapObject[25, 25]; //создание игровой карты
-        Player asuka = new Player(); //создание класса игрока
+        readonly Random rand = new Random();
+        readonly MapPersistenceService persistenceService = new MapPersistenceService();
+        readonly Player asuka = new Player();
+        MapObject[,] map = new MapObject[25, 25];
+
         /// <summary>
-        /// метод для генерации игровой карты
+        /// Метод для генерации игровой карты.
         /// </summary>
-        public void Map_generation() //метод генерации карты
+        public void Map_generation()
         {
             for (int i = 0; i < map.GetLength(0); i++)
             {
                 for (int j = 0; j < map.GetLength(1); j++)
                 {
-                    int Random_Number = rand.Next(100);
+                    int randomNumber = rand.Next(100);
                     map[i, j] = new Field();
 
-                    if (Random_Number > 0 && Random_Number < Options.Opchens().Item1) //расставление объектов на карте
+                    if (randomNumber > 0 && randomNumber < Options.Opchens().Item1)
                     {
                         map[i, j] = new Wall();
                     }
-                    if (Random_Number > Options.Opchens().Item1 && Random_Number < Options.Opchens().Item2)
+
+                    if (randomNumber > Options.Opchens().Item1 && randomNumber < Options.Opchens().Item2)
                     {
                         map[i, j] = new Enemy(i, j);
                     }
-                    if (Random_Number > 0 && Random_Number < 2)
+
+                    if (randomNumber > 0 && randomNumber < 2)
                     {
                         map[i, j] = new Trader(i, j);
                     }
-                    if (Random_Number > Options.Opchens().Item2 && Random_Number < Options.Opchens().Item3)
+
+                    if (randomNumber > Options.Opchens().Item2 && randomNumber < Options.Opchens().Item3)
                     {
                         map[i, j] = new Tree();
                     }
+
                     if (i == map.GetLength(0) / 2 && j == map.GetLength(1) / 2)
                     {
                         map[i, j] = new Hero(i, j);
@@ -48,10 +52,11 @@ namespace ConsoleApp129
                 }
             }
         }
+
         /// <summary>
-        /// отображение сгенерированной карты в консоли
+        /// Отображение сгенерированной карты в консоли.
         /// </summary>
-        public void Drawing_the_map() //метод отрисовки карты
+        public void Drawing_the_map()
         {
             for (int i = 0; i < map.GetLength(0); i++)
             {
@@ -60,82 +65,32 @@ namespace ConsoleApp129
                     Console.Write(map[i, j].Rendering_on_the_map() + " ");
                     Console.ResetColor();
                 }
+
                 Console.WriteLine();
             }
         }
+
         /// <summary>
-        /// передвижение врагов и торговцев по игровой карте
+        /// Передвижение врагов и торговцев по игровой карте.
         /// </summary>
-        public void MovePersons() //метод перемещения врагов
+        public void MovePersons()
         {
-            MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];   
+            MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];
             Array.Copy(map, newMap, map.Length);
 
-            for (int i = 0; i < map.GetLength(0); i++)
-            {
-                for (int j = 0; j < map.GetLength(1); j++)
-                {
-                    if (map[i, j] is Enemy) //перемещение врагов
-                    {                            
-                        int direction = rand.Next(4); //выбор направления перемещения
-                        int newX = i, newY = j; //координаты перемещения
-                        switch (direction)
-                        {
-                            case 0:
-                                newX = (i - 1 + map.GetLength(0)) % map.GetLength(0);
-                                break;
-                            case 1:
-                                newX = (i + 1) % map.GetLength(0);
-                                break;
-                            case 2:
-                                newY = (j - 1 + map.GetLength(1)) % map.GetLength(1);
-                                break;
-                            case 3: 
-                                newY = (j + 1) % map.GetLength(1);
-                                break;
-                        }
-                        if (newMap[newX, newY] is Field) //проверка пусто ли новое место
-                        {
-                            newMap[newX, newY] = map[i, j];
-                            newMap[i, j] = new Field();
-                        }
-                    }
-                    if (map[i, j] is Trader) //перемещение торговцев
-                    {
-                        int direction = rand.Next(4);
-                        int newX = i, newY = j; //координаты перемещения
-                        switch (direction)
-                        {
-                            case 0:
-                                newX = (i - 1 + map.GetLength(0)) % map.GetLength(0);
-                                break;
-                            case 1:
-                                newX = (i + 1) % map.GetLength(0);
-                                break;
-                            case 2:
-                                newY = (j - 1 + map.GetLength(1)) % map.GetLength(1);
-                                break;
-                            case 3:
-                                newY = (j + 1) % map.GetLength(1);
-                                break;
-                        }
-                        if (newMap[newX, newY] is Field) //проверка пусто ли новое место
-                        {
-                            newMap[newX, newY] = map[i, j];
-                            newMap[i, j] = new Field();
-                        }
-                    }
-                }
-            }                
-                Array.Copy(newMap, map, map.Length);
+            MoveCharactersOfType<Enemy>(newMap);
+            MoveCharactersOfType<Trader>(newMap);
+
+            Array.Copy(newMap, map, map.Length);
         }
+
         /// <summary>
-        /// передвижение персонажа пользователя и взаимодействие с игровыми объектами
+        /// Передвижение персонажа пользователя и взаимодействие с игровыми объектами.
         /// </summary>
-        /// <param name="key">получает нажатие пользователя на клавиатуре</param>
-        public void MovePersons(ConsoleKey key) //передвижение игрока
-        {            
-            MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];            
+        /// <param name="key">Нажатие пользователя на клавиатуре.</param>
+        public void MovePersons(ConsoleKey key)
+        {
+            MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];
             Array.Copy(map, newMap, map.Length);
 
             for (int i = 0; i < map.GetLength(0); i++)
@@ -144,40 +99,25 @@ namespace ConsoleApp129
                 {
                     if (map[i, j] is Hero)
                     {
-                        int newX = i, newY = j;
-                        switch (key)
+                        int newX = i;
+                        int newY = j;
+                        ApplyHeroMovement(key, i, j, ref newX, ref newY);
+
+                        if (newMap[newX, newY] is Enemy)
                         {
-                            case ConsoleKey.UpArrow: 
-                                newX = (i - 1 + map.GetLength(0)) % map.GetLength(0);
-                                break;
-                            case ConsoleKey.DownArrow: 
-                                newX = (i + 1) % map.GetLength(0);
-                                break;
-                            case ConsoleKey.LeftArrow: 
-                                newY = (j - 1 + map.GetLength(1)) % map.GetLength(1);
-                                break;
-                            case ConsoleKey.RightArrow:
-                                newY = (j + 1) % map.GetLength(1);
-                                break;
-                            case ConsoleKey.F5:
-                                SaveGame();
-                                break;
-                            case ConsoleKey.Tab:
-                                asuka.Player_Inventory();
-                                break;
-                        }
-                        if (newMap[newX, newY] is Enemy) //вызов сражения при наступании на врага
-                        {
-                            asuka.PlayerMenu();
-                            newMap[newX, newY] = new Field();
-                            if (EnemyCount() <= 1) //проверка на количество врагов
+                            BattleResult battleResult = asuka.PlayerMenu();
+                            if (battleResult == BattleResult.EnemyDefeated)
                             {
-                                EndGame(); //метод конца игры
+                                newMap[newX, newY] = new Field();
+                                if (EnemyCount() <= 1)
+                                {
+                                    EndGame();
+                                }
                             }
                         }
                         else if (newMap[newX, newY] is Trader)
                         {
-                            asuka.Trader_Menu(); //вызов метода торговли
+                            asuka.Trader_Menu();
                             Console.Clear();
                         }
                         else if (newMap[newX, newY] is Field)
@@ -188,83 +128,149 @@ namespace ConsoleApp129
                     }
                 }
             }
+
             Array.Copy(newMap, map, map.Length);
         }
+
         /// <summary>
-        /// открывает концовку игры и закрывает программу
+        /// Открывает концовку игры и закрывает программу.
         /// </summary>
-        void EndGame() //метод конца игры
+        void EndGame()
         {
             Console.Clear();
-            Process.Start(new ProcessStartInfo(@"EndGame.jpg") { UseShellExecute = true} ); //запуск процесса открытия фото с помощью стандартного приложения
-            Environment.Exit(0); //закрытие игры
+            Process.Start(new ProcessStartInfo(@"EndGame.jpg") { UseShellExecute = true });
+            Environment.Exit(0);
         }
+
         /// <summary>
-        /// сохранение сериализованных объектов в файл
+        /// Сохраняет игру в файл.
         /// </summary>
-        public void SaveGame() //метод сохранения игры
+        public void SaveGame()
         {
-            Serialize("Save.bin", map);
-            SerializationHelper.SerializeObject((SavesObject)Player.SaveObjects(), "Objects.bin"); //сохранение переменных
+            persistenceService.SaveGame("Save.bin", "Objects.bin", map, Player.SaveObjects());
             Console.SetCursorPosition(0, 25);
             Console.Write("Игра сохранена");
             Console.ReadKey();
             Console.Clear();
         }
+
         /// <summary>
-        /// загрузка дессериализованных объектов из файла в программу
+        /// Загружает игру из файла.
         /// </summary>
-        public void LoadGame() //метод загрузки игры
+        public void LoadGame()
         {
-            MapObject[,] LoadMap = Deserialize("Save.bin"); //загрузка сохранения
-            SavesObject NewObjects = SerializationHelper.DeserializeObject<SavesObject>("Objects.bin"); //загрузка переменных
-            Player.LoadObjects(NewObjects); //установка значений из файла
-            Array.Copy(LoadMap, map, LoadMap.Length); //отрисовка сохранения
+            MapObject[,] loadedMap = persistenceService.LoadMap("Save.bin");
+            SavesObject loadedObjects = persistenceService.LoadPlayerState("Objects.bin");
+            Player.LoadObjects(loadedObjects);
+            Array.Copy(loadedMap, map, loadedMap.Length);
         }
+
         /// <summary>
-        /// сериализует игровую карту в файл
+        /// Подсчёт врагов на карте.
         /// </summary>
-        /// <param name="fileName">хранит название файла сохранения</param>
-        /// <param name="savemap">карта, которую требуется сохранить</param>
-        void Serialize(string fileName, MapObject[,] savemap) //конвертация объектов карты в файл
+        /// <returns>Количество врагов на карте.</returns>
+        int EnemyCount()
         {
-            using (FileStream stream = File.Create(fileName))
-            {
-                BinaryFormatter formatter = new BinaryFormatter();
-                formatter.Serialize(stream, savemap);
-            }
-        }
-        /// <summary>
-        /// возвращает поток данных из файла в игровую карту
-        /// </summary>
-        /// <param name="fileName">хранит имя десериализуемого файла</param>
-        /// <returns>загруженная карта</returns>
-        static MapObject[,] Deserialize (string fileName) //конвертация объектов из файла
-        {
-            using (FileStream stream = File.OpenRead(fileName))
-            {
-                BinaryFormatter formatter = new BinaryFormatter();
-                return (MapObject[,])formatter.Deserialize(stream);
-            }
-        }
-        /// <summary>
-        /// подсчёт врагов на карте
-        /// </summary>
-        /// <returns>количество врагов на карте</returns>
-        int EnemyCount() //подсчёт врагов
-        {
-            int counter = 0; //счётчик врагов
+            int counter = 0;
             for (int i = 0; i < map.GetLength(0); i++)
             {
                 for (int j = 0; j < map.GetLength(1); j++)
                 {
-                    if (map[i, j] is Enemy) //поиск координат врагов на карте
+                    if (map[i, j] is Enemy)
                     {
-                        counter++; //подсчёт врагов
+                        counter++;
                     }
                 }
             }
+
             return counter;
+        }
+
+        /// <summary>
+        /// Перемещает все объекты выбранного типа.
+        /// </summary>
+        /// <typeparam name="T">Тип перемещаемого объекта.</typeparam>
+        /// <param name="newMap">Карта-копия для безопасного обновления позиций.</param>
+        void MoveCharactersOfType<T>(MapObject[,] newMap) where T : MapObject
+        {
+            for (int i = 0; i < map.GetLength(0); i++)
+            {
+                for (int j = 0; j < map.GetLength(1); j++)
+                {
+                    if (map[i, j] is T)
+                    {
+                        TryMoveCharacter(newMap, i, j);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Пробует переместить персонажа на соседнюю клетку.
+        /// </summary>
+        /// <param name="newMap">Карта-копия.</param>
+        /// <param name="positionX">Текущая координата X.</param>
+        /// <param name="positionY">Текущая координата Y.</param>
+        void TryMoveCharacter(MapObject[,] newMap, int positionX, int positionY)
+        {
+            int direction = rand.Next(4);
+            int newX = positionX;
+            int newY = positionY;
+
+            switch (direction)
+            {
+                case 0:
+                    newX = (positionX - 1 + map.GetLength(0)) % map.GetLength(0);
+                    break;
+                case 1:
+                    newX = (positionX + 1) % map.GetLength(0);
+                    break;
+                case 2:
+                    newY = (positionY - 1 + map.GetLength(1)) % map.GetLength(1);
+                    break;
+                case 3:
+                    newY = (positionY + 1) % map.GetLength(1);
+                    break;
+            }
+
+            if (newMap[newX, newY] is Field)
+            {
+                newMap[newX, newY] = map[positionX, positionY];
+                newMap[positionX, positionY] = new Field();
+            }
+        }
+
+        /// <summary>
+        /// Вычисляет новое положение героя.
+        /// </summary>
+        /// <param name="key">Нажатая клавиша.</param>
+        /// <param name="positionX">Текущая координата X.</param>
+        /// <param name="positionY">Текущая координата Y.</param>
+        /// <param name="newX">Новая координата X.</param>
+        /// <param name="newY">Новая координата Y.</param>
+        void ApplyHeroMovement(ConsoleKey key, int positionX, int positionY, ref int newX, ref int newY)
+        {
+            switch (key)
+            {
+                case ConsoleKey.UpArrow:
+                    newX = (positionX - 1 + map.GetLength(0)) % map.GetLength(0);
+                    break;
+                case ConsoleKey.DownArrow:
+                    newX = (positionX + 1) % map.GetLength(0);
+                    break;
+                case ConsoleKey.LeftArrow:
+                    newY = (positionY - 1 + map.GetLength(1)) % map.GetLength(1);
+                    break;
+                case ConsoleKey.RightArrow:
+                    newY = (positionY + 1) % map.GetLength(1);
+                    break;
+                case ConsoleKey.F5:
+                    SaveGame();
+                    break;
+                case ConsoleKey.Tab:
+                    asuka.Player_Inventory();
+                    break;
+            }
         }
     }
 }
