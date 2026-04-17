@@ -6,7 +6,7 @@ namespace ConsoleApp129
     /// класс игровых объектов
     /// </summary>
     [Serializable]
-    internal abstract class MapObject //классы объектов возможных на карте
+    public abstract class MapObject //классы объектов возможных на карте
     {
         /// <summary>
         /// отображает объект на карте
@@ -18,7 +18,7 @@ namespace ConsoleApp129
     /// класс стены
     /// </summary>
     [Serializable]
-    internal class Wall : MapObject
+    public class Wall : MapObject
     {
         public override char Rendering_on_the_map()
         {

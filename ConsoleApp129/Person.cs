@@ -6,7 +6,7 @@ namespace ConsoleApp129
     /// класс существ
     /// </summary>
     [Serializable]
-    internal class Person : MapObject //Общий класс для персонажей
+    public class Person : MapObject //Общий класс для персонажей
     {
         int pointX;
         int pointY;
@@ -28,7 +28,7 @@ namespace ConsoleApp129
     /// класс игрока
     /// </summary>
     [Serializable]
-    internal class Hero : Person //класс отрисовки игрока
+    public class Hero : Person //класс отрисовки игрока
     {
         /// <summary>
         /// инициализирует новый экземпляр класса с указанием координат

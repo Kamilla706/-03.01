@@ -5,7 +5,7 @@ namespace ConsoleApp129
     /// <summary>
     /// Класс отвечает за меню настроек и настройку генерации карты с изменёнными значениями.
     /// </summary>
-    internal class Options
+    public class Options
     {
         static int WallSpawn_Chance = 12;
         static int EnemySpawn_Chance = 15;

@@ -5,7 +5,7 @@ namespace ConsoleApp129
     /// <summary>
     /// Результат завершения боя.
     /// </summary>
-    internal enum BattleResult
+    public enum BattleResult
     {
         EnemyDefeated,
         Escaped,
@@ -15,7 +15,7 @@ namespace ConsoleApp129
     /// <summary>
     /// Класс для управления боевой системой.
     /// </summary>
-    internal class CombatService
+    public class CombatService
     {
         readonly PlayerState state;
         readonly Random random;

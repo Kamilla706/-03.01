@@ -6,7 +6,7 @@ namespace ConsoleApp129
     /// <summary>
     /// Класс отвечает за генерацию и передвижение по карте, а также взаимодействие с картой.
     /// </summary>
-    internal class Map
+    public class Map
     {
         readonly Random rand = new Random();
         readonly MapPersistenceService persistenceService = new MapPersistenceService();

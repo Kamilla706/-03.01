@@ -5,7 +5,7 @@ namespace ConsoleApp129
     /// <summary>
     /// Класс исключений при неверном вводе пользователя.
     /// </summary>
-    internal class GameInputException : Exception
+    public class GameInputException : Exception
     {
         /// <summary>
         /// Инициализирует новый экземпляр класса с сообщением.
@@ -20,7 +20,7 @@ namespace ConsoleApp129
     /// <summary>
     /// Класс поиска исключений в настройках программы.
     /// </summary>
-    internal class OptionsException : Exception
+    public class OptionsException : Exception
     {
         public int Code { get; }
 

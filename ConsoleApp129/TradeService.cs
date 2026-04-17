@@ -5,7 +5,7 @@ namespace ConsoleApp129
     /// <summary>
     /// Класс для торговли с торговцем.
     /// </summary>
-    internal class TradeService
+    public class TradeService
     {
         readonly PlayerState state;
 

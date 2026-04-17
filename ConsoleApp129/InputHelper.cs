@@ -5,7 +5,7 @@ namespace ConsoleApp129
     /// <summary>
     /// Класс для безопасного чтения числового ввода пользователя.
     /// </summary>
-    internal static class InputHelper
+    public static class InputHelper
     {
         /// <summary>
         /// Считывает целое число в заданном диапазоне.
@@ -39,7 +39,7 @@ namespace ConsoleApp129
         /// <param name="minValue">Минимально допустимое значение.</param>
         /// <param name="maxValue">Максимально допустимое значение.</param>
         /// <returns>Число в заданном диапазоне.</returns>
-        static int ParseIntInRange(string input, int minValue, int maxValue)
+        public static int ParseIntInRange(string input, int minValue, int maxValue)
         {
             if (!int.TryParse(input, out int value))
             {

@@ -31,7 +31,7 @@ namespace ConsoleApp129
     /// Класс используется для хранения параметров объектов инвентаря.
     /// </summary>
     [Serializable]
-    internal class InventoryObjects
+    public class InventoryObjects
     {
         public string Name { get; set; }
 
@@ -55,7 +55,7 @@ namespace ConsoleApp129
     /// Класс хранит текущее состояние игрока.
     /// </summary>
     [Serializable]
-    internal class PlayerState
+    public class PlayerState
     {
         public int PlayerHP { get; set; } = 5;
 
@@ -78,7 +78,7 @@ namespace ConsoleApp129
     /// <summary>
     /// Класс игрока координирует работу игровых сервисов.
     /// </summary>
-    internal class Player
+    public class Player
     {
         static Player currentPlayer;
 

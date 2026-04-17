@@ -7,7 +7,7 @@ namespace ConsoleApp129
     /// <summary>
     /// Класс для работы с инвентарём игрока.
     /// </summary>
-    internal class InventoryService
+    public class InventoryService
     {
         readonly PlayerState state;
 
