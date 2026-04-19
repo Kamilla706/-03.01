@@ -59,22 +59,22 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CombatService.cs" />
-    <Compile Include="ConsoleRenderer.cs" />
-    <Compile Include="Exception.cs" />
-    <Compile Include="InputHelper.cs" />
-    <Compile Include="InventoryService.cs" />
-    <Compile Include="MainMenu.cs" />
-    <Compile Include="Map.cs" />
-    <Compile Include="MapPersistenceService.cs" />
-    <Compile Include="MapObject.cs" />
-    <Compile Include="Options.cs" />
-    <Compile Include="Person.cs" />
-    <Compile Include="Player.cs" />
+    <Compile Include="Services\CombatService.cs" />
+    <Compile Include="Helpers\ConsoleRenderer.cs" />
+    <Compile Include="Helpers\Exception.cs" />
+    <Compile Include="Helpers\InputHelper.cs" />
+    <Compile Include="Services\InventoryService.cs" />
+    <Compile Include="UI\MainMenu.cs" />
+    <Compile Include="UI\Map.cs" />
+    <Compile Include="Services\MapPersistenceService.cs" />
+    <Compile Include="Models\MapObject.cs" />
+    <Compile Include="UI\Options.cs" />
+    <Compile Include="Models\Person.cs" />
+    <Compile Include="Models\Player.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SerializationHelper.cs" />
-    <Compile Include="TradeService.cs" />
+    <Compile Include="Helpers\SerializationHelper.cs" />
+    <Compile Include="Services\TradeService.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -83,6 +83,8 @@
   <ItemGroup>
     <Analyzer Include="..\packages\Microsoft.CodeAnalysis.Analyzers.5.3.0\analyzers\dotnet\cs\Microsoft.CodeAnalysis.Analyzers.dll" />
     <Analyzer Include="..\packages\Microsoft.CodeAnalysis.Analyzers.5.3.0\analyzers\dotnet\cs\Microsoft.CodeAnalysis.CSharp.Analyzers.dll" />
+    <Analyzer Include="..\packages\StyleCop.Analyzers.1.1.118\analyzers\dotnet\cs\StyleCop.Analyzers.CodeFixes.dll" />
+    <Analyzer Include="..\packages\StyleCop.Analyzers.1.1.118\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
     <Analyzer Include="..\packages\xunit.analyzers.1.18.0\analyzers\dotnet\cs\xunit.analyzers.dll" />
     <Analyzer Include="..\packages\xunit.analyzers.1.18.0\analyzers\dotnet\cs\xunit.analyzers.fixes.dll" />
   </ItemGroup>

@@ -62,8 +62,17 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="UnitTest1.cs" />
+    <Compile Include="BattleResultTests.cs" />
+    <Compile Include="CombatServiceTests.cs" />
+    <Compile Include="InputHelperTests.cs" />
+    <Compile Include="InventoryServiceTests.cs" />
+    <Compile Include="MapTests.cs" />
+    <Compile Include="OptionsTests.cs" />
+    <Compile Include="PlayerStateTests.cs" />
+    <Compile Include="PlayerTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SerializationTests.cs" />
+    <Compile Include="TradeServiceTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
