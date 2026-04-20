@@ -8,6 +8,7 @@ namespace ConsoleApp129
     public class GameInputException : Exception
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="GameInputException"/> class.
         /// Инициализирует новый экземпляр класса с сообщением.
         /// </summary>
         /// <param name="message">Текст ошибки.</param>
@@ -25,6 +26,7 @@ namespace ConsoleApp129
         public int Code { get; }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="OptionsException"/> class.
         /// Инициализирует новый экземпляр класса с сообщением.
         /// </summary>
         /// <param name="message">Сообщение для пользователя.</param>
@@ -34,6 +36,7 @@ namespace ConsoleApp129
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="OptionsException"/> class.
         /// Инициализирует новый экземпляр класса с сообщением об ошибке.
         /// </summary>
         public OptionsException()
@@ -42,6 +45,7 @@ namespace ConsoleApp129
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="OptionsException"/> class.
         /// Инициализирует новый экземпляр класса с сообщением и кодом ошибки.
         /// </summary>
         /// <param name="message">Сообщение для пользователя.</param>
@@ -49,10 +53,11 @@ namespace ConsoleApp129
         public OptionsException(string message, int code)
             : base(message)
         {
-            Code = code;
+            this.Code = code;
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="OptionsException"/> class.
         /// Инициализирует новый экземпляр класса с сообщением и вложенным исключением.
         /// </summary>
         /// <param name="message">Сообщение для пользователя.</param>
@@ -68,8 +73,8 @@ namespace ConsoleApp129
         /// <returns>Сообщение для пользователя и стек трассировки.</returns>
         public override string ToString()
         {
-            string trace = InnerException != null ? InnerException.StackTrace : StackTrace;
-            return $"Ошибка: {Message}\nСтек трассировки:\n{trace}";
+            string trace = this.InnerException != null ? this.InnerException.StackTrace : this.StackTrace;
+            return $"Ошибка: {this.Message}\nСтек трассировки:\n{trace}";
         }
     }
 }

@@ -18,36 +18,36 @@ namespace ConsoleApp129
         /// </summary>
         public void Map_generation()
         {
-            for (int i = 0; i < map.GetLength(0); i++)
+            for (int i = 0; i < this.map.GetLength(0); i++)
             {
-                for (int j = 0; j < map.GetLength(1); j++)
+                for (int j = 0; j < this.map.GetLength(1); j++)
                 {
-                    int randomNumber = rand.Next(100);
-                    map[i, j] = new Field();
+                    int randomNumber = this.rand.Next(100);
+                    this.map[i, j] = new Field();
 
                     if (randomNumber > 0 && randomNumber < Options.Opchens().Item1)
                     {
-                        map[i, j] = new Wall();
+                        this.map[i, j] = new Wall();
                     }
 
                     if (randomNumber > Options.Opchens().Item1 && randomNumber < Options.Opchens().Item2)
                     {
-                        map[i, j] = new Enemy(i, j);
+                        this.map[i, j] = new Enemy(i, j);
                     }
 
                     if (randomNumber > 0 && randomNumber < 2)
                     {
-                        map[i, j] = new Trader(i, j);
+                        this.map[i, j] = new Trader(i, j);
                     }
 
                     if (randomNumber > Options.Opchens().Item2 && randomNumber < Options.Opchens().Item3)
                     {
-                        map[i, j] = new Tree();
+                        this.map[i, j] = new Tree();
                     }
 
-                    if (i == map.GetLength(0) / 2 && j == map.GetLength(1) / 2)
+                    if (i == this.map.GetLength(0) / 2 && j == this.map.GetLength(1) / 2)
                     {
-                        map[i, j] = new Hero(i, j);
+                        this.map[i, j] = new Hero(i, j);
                     }
                 }
             }
@@ -58,11 +58,11 @@ namespace ConsoleApp129
         /// </summary>
         public void Drawing_the_map()
         {
-            for (int i = 0; i < map.GetLength(0); i++)
+            for (int i = 0; i < this.map.GetLength(0); i++)
             {
-                for (int j = 0; j < map.GetLength(1); j++)
+                for (int j = 0; j < this.map.GetLength(1); j++)
                 {
-                    Console.Write(map[i, j].Rendering_on_the_map() + " ");
+                    Console.Write(this.map[i, j].Rendering_on_the_map() + " ");
                     Console.ResetColor();
                 }
 
@@ -75,13 +75,13 @@ namespace ConsoleApp129
         /// </summary>
         public void MovePersons()
         {
-            MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];
-            Array.Copy(map, newMap, map.Length);
+            MapObject[,] newMap = new MapObject[this.map.GetLength(0), this.map.GetLength(1)];
+            Array.Copy(this.map, newMap, this.map.Length);
 
-            MoveCharactersOfType<Enemy>(newMap);
-            MoveCharactersOfType<Trader>(newMap);
+            this.MoveCharactersOfType<Enemy>(newMap);
+            this.MoveCharactersOfType<Trader>(newMap);
 
-            Array.Copy(newMap, map, map.Length);
+            Array.Copy(newMap, this.map, this.map.Length);
         }
 
         /// <summary>
@@ -90,46 +90,46 @@ namespace ConsoleApp129
         /// <param name="key">Нажатие пользователя на клавиатуре.</param>
         public void MovePersons(ConsoleKey key)
         {
-            MapObject[,] newMap = new MapObject[map.GetLength(0), map.GetLength(1)];
-            Array.Copy(map, newMap, map.Length);
+            MapObject[,] newMap = new MapObject[this.map.GetLength(0), this.map.GetLength(1)];
+            Array.Copy(this.map, newMap, this.map.Length);
 
-            for (int i = 0; i < map.GetLength(0); i++)
+            for (int i = 0; i < this.map.GetLength(0); i++)
             {
-                for (int j = 0; j < map.GetLength(1); j++)
+                for (int j = 0; j < this.map.GetLength(1); j++)
                 {
-                    if (map[i, j] is Hero)
+                    if (this.map[i, j] is Hero)
                     {
                         int newX = i;
                         int newY = j;
-                        ApplyHeroMovement(key, i, j, ref newX, ref newY);
+                        this.ApplyHeroMovement(key, i, j, ref newX, ref newY);
 
                         if (newMap[newX, newY] is Enemy)
                         {
-                            BattleResult battleResult = asuka.PlayerMenu();
+                            BattleResult battleResult = this.asuka.PlayerMenu();
                             if (battleResult == BattleResult.EnemyDefeated)
                             {
                                 newMap[newX, newY] = new Field();
-                                if (EnemyCount() <= 1)
+                                if (this.EnemyCount() <= 1)
                                 {
-                                    EndGame();
+                                    this.EndGame();
                                 }
                             }
                         }
                         else if (newMap[newX, newY] is Trader)
                         {
-                            asuka.Trader_Menu();
+                            this.asuka.Trader_Menu();
                             Console.Clear();
                         }
                         else if (newMap[newX, newY] is Field)
                         {
-                            newMap[newX, newY] = map[i, j];
+                            newMap[newX, newY] = this.map[i, j];
                             newMap[i, j] = new Field();
                         }
                     }
                 }
             }
 
-            Array.Copy(newMap, map, map.Length);
+            Array.Copy(newMap, this.map, this.map.Length);
         }
 
         /// <summary>
@@ -147,7 +147,7 @@ namespace ConsoleApp129
         /// </summary>
         public void SaveGame()
         {
-            persistenceService.SaveGame("Save.bin", "Objects.bin", map, Player.SaveObjects());
+            this.persistenceService.SaveGame("Save.bin", "Objects.bin", this.map, Player.SaveObjects());
             Console.SetCursorPosition(0, 25);
             Console.Write("Игра сохранена");
             Console.ReadKey();
@@ -159,10 +159,10 @@ namespace ConsoleApp129
         /// </summary>
         public void LoadGame()
         {
-            MapObject[,] loadedMap = persistenceService.LoadMap("Save.bin");
-            SavesObject loadedObjects = persistenceService.LoadPlayerState("Objects.bin");
+            MapObject[,] loadedMap = this.persistenceService.LoadMap("Save.bin");
+            SavesObject loadedObjects = this.persistenceService.LoadPlayerState("Objects.bin");
             Player.LoadObjects(loadedObjects);
-            Array.Copy(loadedMap, map, loadedMap.Length);
+            Array.Copy(loadedMap, this.map, loadedMap.Length);
         }
 
         /// <summary>
@@ -172,11 +172,11 @@ namespace ConsoleApp129
         int EnemyCount()
         {
             int counter = 0;
-            for (int i = 0; i < map.GetLength(0); i++)
+            for (int i = 0; i < this.map.GetLength(0); i++)
             {
-                for (int j = 0; j < map.GetLength(1); j++)
+                for (int j = 0; j < this.map.GetLength(1); j++)
                 {
-                    if (map[i, j] is Enemy)
+                    if (this.map[i, j] is Enemy)
                     {
                         counter++;
                     }
@@ -191,15 +191,16 @@ namespace ConsoleApp129
         /// </summary>
         /// <typeparam name="T">Тип перемещаемого объекта.</typeparam>
         /// <param name="newMap">Карта-копия для безопасного обновления позиций.</param>
-        void MoveCharactersOfType<T>(MapObject[,] newMap) where T : MapObject
+        void MoveCharactersOfType<T>(MapObject[,] newMap)
+            where T : MapObject
         {
-            for (int i = 0; i < map.GetLength(0); i++)
+            for (int i = 0; i < this.map.GetLength(0); i++)
             {
-                for (int j = 0; j < map.GetLength(1); j++)
+                for (int j = 0; j < this.map.GetLength(1); j++)
                 {
-                    if (map[i, j] is T)
+                    if (this.map[i, j] is T)
                     {
-                        TryMoveCharacter(newMap, i, j);
+                        this.TryMoveCharacter(newMap, i, j);
                     }
                 }
             }
@@ -213,29 +214,29 @@ namespace ConsoleApp129
         /// <param name="positionY">Текущая координата Y.</param>
         void TryMoveCharacter(MapObject[,] newMap, int positionX, int positionY)
         {
-            int direction = rand.Next(4);
+            int direction = this.rand.Next(4);
             int newX = positionX;
             int newY = positionY;
 
             switch (direction)
             {
                 case 0:
-                    newX = (positionX - 1 + map.GetLength(0)) % map.GetLength(0);
+                    newX = (positionX - 1 + this.map.GetLength(0)) % this.map.GetLength(0);
                     break;
                 case 1:
-                    newX = (positionX + 1) % map.GetLength(0);
+                    newX = (positionX + 1) % this.map.GetLength(0);
                     break;
                 case 2:
-                    newY = (positionY - 1 + map.GetLength(1)) % map.GetLength(1);
+                    newY = (positionY - 1 + this.map.GetLength(1)) % this.map.GetLength(1);
                     break;
                 case 3:
-                    newY = (positionY + 1) % map.GetLength(1);
+                    newY = (positionY + 1) % this.map.GetLength(1);
                     break;
             }
 
             if (newMap[newX, newY] is Field)
             {
-                newMap[newX, newY] = map[positionX, positionY];
+                newMap[newX, newY] = this.map[positionX, positionY];
                 newMap[positionX, positionY] = new Field();
             }
         }
@@ -253,22 +254,22 @@ namespace ConsoleApp129
             switch (key)
             {
                 case ConsoleKey.UpArrow:
-                    newX = (positionX - 1 + map.GetLength(0)) % map.GetLength(0);
+                    newX = (positionX - 1 + this.map.GetLength(0)) % this.map.GetLength(0);
                     break;
                 case ConsoleKey.DownArrow:
-                    newX = (positionX + 1) % map.GetLength(0);
+                    newX = (positionX + 1) % this.map.GetLength(0);
                     break;
                 case ConsoleKey.LeftArrow:
-                    newY = (positionY - 1 + map.GetLength(1)) % map.GetLength(1);
+                    newY = (positionY - 1 + this.map.GetLength(1)) % this.map.GetLength(1);
                     break;
                 case ConsoleKey.RightArrow:
-                    newY = (positionY + 1) % map.GetLength(1);
+                    newY = (positionY + 1) % this.map.GetLength(1);
                     break;
                 case ConsoleKey.F5:
-                    SaveGame();
+                    this.SaveGame();
                     break;
                 case ConsoleKey.Tab:
-                    asuka.Player_Inventory();
+                    this.asuka.Player_Inventory();
                     break;
             }
         }

@@ -12,6 +12,7 @@ namespace ConsoleApp129
         readonly PlayerState state;
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="InventoryService"/> class.
         /// Инициализирует новый экземпляр класса для работы с инвентарём.
         /// </summary>
         /// <param name="state">Текущее состояние игрока.</param>
@@ -28,9 +29,9 @@ namespace ConsoleApp129
             Console.Clear();
             ConsoleRenderer.RenderFromFile("Inventory.txt");
             Console.SetCursorPosition(0, 23);
-            Console.WriteLine($"У вас: Здоровье {state.PlayerHP}, броня {state.PlayerArmor}, деньги: {state.Coins}\n");
+            Console.WriteLine($"У вас: Здоровье {this.state.PlayerHP}, броня {this.state.PlayerArmor}, деньги: {this.state.Coins}\n");
 
-            List<InventoryObjects> availableItems = state.Inventory.Where(item => item.Count > 0).ToList();
+            List<InventoryObjects> availableItems = this.state.Inventory.Where(item => item.Count > 0).ToList();
             if (availableItems.Count == 0)
             {
                 Console.WriteLine("Инвентарь пуст.");
@@ -50,7 +51,7 @@ namespace ConsoleApp129
 
             if (choice != exitOption)
             {
-                UseItem(availableItems[choice - 1]);
+                this.UseItem(availableItems[choice - 1]);
             }
 
             ConsoleRenderer.WaitForContinue("Нажмите для продолжения...");
@@ -65,12 +66,12 @@ namespace ConsoleApp129
         {
             if (item.Name == "ArmorPotion")
             {
-                state.PlayerArmor += item.Recover;
+                this.state.PlayerArmor += item.Recover;
                 Console.WriteLine($"Вы выпили зелье брони. Класс брони увеличен на {item.Recover}.");
             }
             else
             {
-                state.PlayerHP += item.Recover;
+                this.state.PlayerHP += item.Recover;
                 Console.WriteLine($"Вы выпили зелье здоровья. Здоровье увеличено на {item.Recover}.");
             }
 

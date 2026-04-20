@@ -59,6 +59,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="GlobalSuppressions.cs" />
     <Compile Include="Services\CombatService.cs" />
     <Compile Include="Helpers\ConsoleRenderer.cs" />
     <Compile Include="Helpers\Exception.cs" />

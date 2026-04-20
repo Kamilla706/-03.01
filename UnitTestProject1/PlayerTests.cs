@@ -65,8 +65,6 @@ namespace ConsoleApp129.Tests
         [TestMethod]
         public void SaveAndLoadObjects_PreservesData()
         {
-            // Arrange - создаём игрока и сохраняем его состояние
-            var player = new Player();
             var savedObject = Player.SaveObjects();
 
             // Модифицируем сохранённые данные

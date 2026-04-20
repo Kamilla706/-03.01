@@ -10,6 +10,7 @@ namespace ConsoleApp129
         readonly PlayerState state;
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="TradeService"/> class.
         /// Инициализирует новый экземпляр класса торговли.
         /// </summary>
         /// <param name="state">Текущее состояние игрока.</param>
@@ -28,16 +29,16 @@ namespace ConsoleApp129
                 Console.Clear();
                 ConsoleRenderer.RenderFromFile("Trader.txt");
                 Console.SetCursorPosition(0, 23);
-                Console.Write($"У вас {state.Coins} монет.");
+                Console.Write($"У вас {this.state.Coins} монет.");
                 Console.SetCursorPosition(0, 24);
 
-                for (int i = 0; i < state.Inventory.Count; i++)
+                for (int i = 0; i < this.state.Inventory.Count; i++)
                 {
-                    InventoryObjects item = state.Inventory[i];
+                    InventoryObjects item = this.state.Inventory[i];
                     Console.WriteLine($"{i + 1}.{item.Name}. Восстановление: {item.Recover}. Стоимость: {item.Cost}.");
                 }
 
-                int exitOption = state.Inventory.Count + 1;
+                int exitOption = this.state.Inventory.Count + 1;
                 Console.WriteLine($"{exitOption}.Выход");
                 int choice = InputHelper.ReadIntInRange("Выберите предмет для покупки: ", 1, exitOption);
 
@@ -46,7 +47,7 @@ namespace ConsoleApp129
                     return;
                 }
 
-                BuyItem(state.Inventory[choice - 1]);
+                this.BuyItem(this.state.Inventory[choice - 1]);
                 ConsoleRenderer.WaitForContinue(" Нажмите для продолжения...");
                 Console.Clear();
             }
@@ -58,10 +59,10 @@ namespace ConsoleApp129
         /// <param name="item">Предмет для покупки.</param>
         void BuyItem(InventoryObjects item)
         {
-            if (item.Cost <= state.Coins)
+            if (item.Cost <= this.state.Coins)
             {
                 item.Count += 1;
-                state.Coins -= item.Cost;
+                this.state.Coins -= item.Cost;
                 Console.Write($"Предмет {item.Name} добавлен в инвентарь.");
             }
             else

@@ -7,9 +7,9 @@ namespace ConsoleApp129
     /// </summary>
     public class Options
     {
-        static int WallSpawn_Chance = 12;
-        static int EnemySpawn_Chance = 15;
-        static int TreeSpawn_Chance = 20;
+        static int wallSpawn_Chance = 12;
+        static int enemySpawn_Chance = 15;
+        static int treeSpawn_Chance = 20;
 
         /// <summary>
         /// Открывает меню настроек.
@@ -83,7 +83,7 @@ namespace ConsoleApp129
         /// <returns>Кортеж с шансами генерации.</returns>
         public static (int, int, int) Opchens()
         {
-            return (WallSpawn_Chance, EnemySpawn_Chance, TreeSpawn_Chance);
+            return (wallSpawn_Chance, enemySpawn_Chance, treeSpawn_Chance);
         }
 
         /// <summary>
@@ -99,17 +99,17 @@ namespace ConsoleApp129
                     case 1:
                         Console.SetCursorPosition(22, 21);
                         Console.Write("Введите процент для спавна врагов: ");
-                        Calc_Chance(ref EnemySpawn_Chance, ref WallSpawn_Chance, ref TreeSpawn_Chance);
+                        Calc_Chance(ref enemySpawn_Chance, ref wallSpawn_Chance, ref treeSpawn_Chance);
                         break;
                     case 2:
                         Console.SetCursorPosition(22, 21);
                         Console.Write("Введите процент для спавна стен: ");
-                        Calc_Chance(ref WallSpawn_Chance, ref EnemySpawn_Chance, ref TreeSpawn_Chance);
+                        Calc_Chance(ref wallSpawn_Chance, ref enemySpawn_Chance, ref treeSpawn_Chance);
                         break;
                     case 3:
                         Console.SetCursorPosition(22, 21);
                         Console.Write("Введите процент для спавна деревьев: ");
-                        Calc_Chance(ref TreeSpawn_Chance, ref WallSpawn_Chance, ref EnemySpawn_Chance);
+                        Calc_Chance(ref treeSpawn_Chance, ref wallSpawn_Chance, ref enemySpawn_Chance);
                         break;
                 }
             }
@@ -127,7 +127,7 @@ namespace ConsoleApp129
         /// </summary>
         /// <param name="checkMenu">Выбранный пункт меню.</param>
         /// <returns>Путь к файлу экрана.</returns>
-        static string GetMenuFilePath(int checkMenu)
+        private static string GetMenuFilePath(int checkMenu)
         {
             switch (checkMenu)
             {

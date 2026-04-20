@@ -22,6 +22,7 @@ namespace ConsoleApp129
         readonly InventoryService inventoryService;
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="CombatService"/> class.
         /// Инициализирует новый экземпляр класса боевой системы.
         /// </summary>
         /// <param name="state">Текущее состояние игрока.</param>
@@ -40,20 +41,20 @@ namespace ConsoleApp129
         /// <returns>Результат боя.</returns>
         public BattleResult StartBattle()
         {
-            InitializeEnemy();
+            this.InitializeEnemy();
             int checkMenu = 1;
 
-            while (state.EnemyHP > 0)
+            while (this.state.EnemyHP > 0)
             {
-                if (state.PlayerHP <= 0)
+                if (this.state.PlayerHP <= 0)
                 {
                     return BattleResult.PlayerDied;
                 }
 
                 Console.Clear();
                 Console.SetCursorPosition(0, 0);
-                Console.Write($"Здоровье игрока: {state.PlayerHP}, Здоровье врага {state.EnemyHP}");
-                RenderMenu(checkMenu);
+                Console.Write($"Здоровье игрока: {this.state.PlayerHP}, Здоровье врага {this.state.EnemyHP}");
+                this.RenderMenu(checkMenu);
 
                 switch (Console.ReadKey().Key)
                 {
@@ -64,14 +65,15 @@ namespace ConsoleApp129
                         checkMenu = Math.Min(3, checkMenu + 1);
                         break;
                     case ConsoleKey.Enter:
-                        BattleResult battleResult = HandleSelectedAction(checkMenu);
-                        if (battleResult == BattleResult.Escaped || battleResult == BattleResult.PlayerDied || state.EnemyHP <= 0)
+                        BattleResult battleResult = this.HandleSelectedAction(checkMenu);
+                        if (battleResult == BattleResult.Escaped || battleResult == BattleResult.PlayerDied || this.state.EnemyHP <= 0)
                         {
-                            return battleResult == BattleResult.PlayerDied ? BattleResult.PlayerDied : (state.EnemyHP <= 0 ? BattleResult.EnemyDefeated : BattleResult.Escaped);
+                            return battleResult == BattleResult.PlayerDied ? BattleResult.PlayerDied : (this.state.EnemyHP <= 0 ? BattleResult.EnemyDefeated : BattleResult.Escaped);
                         }
+
                         break;
                     case ConsoleKey.Tab:
-                        inventoryService.ShowInventory();
+                        this.inventoryService.ShowInventory();
                         break;
                 }
             }
@@ -89,10 +91,10 @@ namespace ConsoleApp129
             switch (selectedMenuItem)
             {
                 case 1:
-                    ExecuteAttack();
-                    return state.PlayerHP <= 0 ? BattleResult.PlayerDied : BattleResult.EnemyDefeated;
+                    this.ExecuteAttack();
+                    return this.state.PlayerHP <= 0 ? BattleResult.PlayerDied : BattleResult.EnemyDefeated;
                 case 2:
-                    return ExecutePeaceAction();
+                    return this.ExecutePeaceAction();
                 default:
                     Console.Clear();
                     return BattleResult.Escaped;
@@ -104,8 +106,8 @@ namespace ConsoleApp129
         /// </summary>
         void InitializeEnemy()
         {
-            state.EnemyArmor = random.Next(7, 21);
-            state.EnemyHP = random.Next(1, 10);
+            this.state.EnemyArmor = this.random.Next(7, 21);
+            this.state.EnemyHP = this.random.Next(1, 10);
         }
 
         /// <summary>
@@ -133,14 +135,14 @@ namespace ConsoleApp129
         /// </summary>
         void ExecuteAttack()
         {
-            int d20 = random.Next(1, 21);
-            int d6 = random.Next(1, 7);
-            Console.WriteLine($"Класс брони врага: {state.EnemyArmor}, вы рвётесь в бой и выбрасываете: {d20}\nНажимайте для продолжения");
+            int d20 = this.random.Next(1, 21);
+            int d6 = this.random.Next(1, 7);
+            Console.WriteLine($"Класс брони врага: {this.state.EnemyArmor}, вы рвётесь в бой и выбрасываете: {d20}\nНажимайте для продолжения");
 
-            if (d20 >= state.EnemyArmor)
+            if (d20 >= this.state.EnemyArmor)
             {
-                state.EnemyHP -= d6;
-                Console.WriteLine($"Вы пробиваете броню врага и наносите ему {d6} урона, у него {state.EnemyHP} здоровья.");
+                this.state.EnemyHP -= d6;
+                Console.WriteLine($"Вы пробиваете броню врага и наносите ему {d6} урона, у него {this.state.EnemyHP} здоровья.");
                 Console.ReadKey();
             }
             else
@@ -149,14 +151,14 @@ namespace ConsoleApp129
                 Console.ReadKey();
             }
 
-            if (state.EnemyHP > 0)
+            if (this.state.EnemyHP > 0)
             {
-                d20 = random.Next(1, 21);
-                d6 = random.Next(1, 5);
-                if (d20 >= state.PlayerArmor)
+                d20 = this.random.Next(1, 21);
+                d6 = this.random.Next(1, 5);
+                if (d20 >= this.state.PlayerArmor)
                 {
-                    state.PlayerHP -= d6;
-                    Console.WriteLine($"Олег Жопомордов нападает на вас и наносит {d6} урона. У вас {state.PlayerHP} здоровья.");
+                    this.state.PlayerHP -= d6;
+                    Console.WriteLine($"Олег Жопомордов нападает на вас и наносит {d6} урона. У вас {this.state.PlayerHP} здоровья.");
                     Console.ReadKey();
                 }
                 else
@@ -168,8 +170,8 @@ namespace ConsoleApp129
             else
             {
                 Console.WriteLine("Вы победили врага и получаете + 2 хп и + 3 монетки");
-                state.Coins += 3;
-                state.PlayerHP += 2;
+                this.state.Coins += 3;
+                this.state.PlayerHP += 2;
                 Console.ReadKey();
             }
 
@@ -182,9 +184,9 @@ namespace ConsoleApp129
         /// <returns>Результат действия.</returns>
         BattleResult ExecutePeaceAction()
         {
-            int enemyCube = random.Next(1, 21);
-            int playerCubeFirst = random.Next(1, 21);
-            int playerCubeSecond = random.Next(1, 21);
+            int enemyCube = this.random.Next(1, 21);
+            int playerCubeFirst = this.random.Next(1, 21);
+            int playerCubeSecond = this.random.Next(1, 21);
 
             Console.WriteLine("Проверка на успех: " + enemyCube);
             Console.WriteLine("1.Бросить кубик\n2.Использовать бонус(2 кубика и - 1хп)\n3.Уйти");
@@ -198,25 +200,25 @@ namespace ConsoleApp129
                     {
                         Console.WriteLine("Вы успешно сбежали! Нажмите для продолжения");
                         Console.ReadKey();
-                        state.EnemyHP = 0;
+                        this.state.EnemyHP = 0;
                         Console.Clear();
                         return BattleResult.EnemyDefeated;
                     }
 
-                    state.PlayerHP -= 1;
+                    this.state.PlayerHP -= 1;
                     Console.WriteLine("Ха, неудача(((. Нажмите для продолжения");
                     Console.ReadKey();
                     Console.Clear();
-                    return state.PlayerHP <= 0 ? BattleResult.PlayerDied : BattleResult.EnemyDefeated;
+                    return this.state.PlayerHP <= 0 ? BattleResult.PlayerDied : BattleResult.EnemyDefeated;
                 case 2:
                     Console.WriteLine($"Вы выбросили {playerCubeFirst} и {playerCubeSecond}");
-                    state.PlayerHP -= 1;
+                    this.state.PlayerHP -= 1;
                     Console.WriteLine($"Вам выпали числа {playerCubeFirst} + {playerCubeSecond}. Ваш шанс: {playerCubeFirst + playerCubeSecond}");
                     if (playerCubeFirst + playerCubeSecond > enemyCube)
                     {
                         Console.WriteLine("Вы успешно пощадили врага и получили + 1 монету");
-                        state.Coins += 1;
-                        state.EnemyHP = 0;
+                        this.state.Coins += 1;
+                        this.state.EnemyHP = 0;
                         Console.WriteLine("Нажмите для продолжения...");
                         Console.ReadKey();
                         Console.Clear();
@@ -226,15 +228,15 @@ namespace ConsoleApp129
                     Console.WriteLine("Неудача. Нажмите любую кнопку...");
                     Console.ReadKey();
                     Console.Clear();
-                    return state.PlayerHP <= 0 ? BattleResult.PlayerDied : BattleResult.EnemyDefeated;
+                    return this.state.PlayerHP <= 0 ? BattleResult.PlayerDied : BattleResult.EnemyDefeated;
                 default:
-                    if (state.PlayerHP > 1)
+                    if (this.state.PlayerHP > 1)
                     {
-                        state.PlayerHP -= 1;
+                        this.state.PlayerHP -= 1;
                     }
 
-                    Console.WriteLine($"Затаившись в кустах вы переждали врага. - 1 хп, но нашли монетку + 1\nЗдоровье игрока {state.PlayerHP}\nДля продолжения нажмите кнопку");
-                    state.Coins += 1;
+                    Console.WriteLine($"Затаившись в кустах вы переждали врага. - 1 хп, но нашли монетку + 1\nЗдоровье игрока {this.state.PlayerHP}\nДля продолжения нажмите кнопку");
+                    this.state.Coins += 1;
                     Console.ReadKey();
                     Console.Clear();
                     return BattleResult.Escaped;
